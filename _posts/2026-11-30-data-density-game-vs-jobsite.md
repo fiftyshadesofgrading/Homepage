@@ -11,6 +11,12 @@ I wish I could tell you this post started with deep thoughts about IoT sensors a
 
 Years later I pulled every match from that Major into a database, mostly for fun, right as I was planning a GPS machine-control demo. Thinking about both at once led to a comparison I can't stop thinking about: **one competitive match records about as many position samples as a week or two of tracking a worker on a jobsite, or a full shift of a dozer running machine control.**
 
+## I've been watching data for 25 years
+
+I've played Counter-Strike since the Half-Life mod days, and I still have the *Half-Life: Counter-Strike* CD-ROM with the disc in the case. 1.6 is where I really lived, usually as the entry fragger or the in-game leader: first through the door, or the one yelling where to go.
+
+Here's the thing I didn't appreciate back then. There was no Twitch, and nobody was streaming video of a match. To watch the pros, you launched the game and joined the broadcast, and your own copy of Counter-Strike rebuilt the match from a stream of data. Same with demos: you didn't download a video, you downloaded the match, and the game played it back. We were watching a data feed the whole time.
+
 ## The dataset
 
 The matches are from a Counter-Strike Major played in Boston in 2018. Every match was recorded as a demo file, and a demo isn't a video. It's the server's whole simulation, tick by tick: every player's position, view angle, health, money and weapon, every grenade's arc, every shot and every kill. Each map is a couple hundred megabytes compressed, and two to four times that unpacked. That's a lot of data for an hour of competitive fun!
@@ -37,7 +43,7 @@ Here's the whole point of this post in one number: **97% of the database is `pla
   <div class="viz-top">
     <div>
       <h3 class="viz-title" id="cs-storage-title">Where 3.4 GB of Counter-Strike went</h3>
-      <p class="viz-sub">All 50 maps of the 2018 Boston Major, by table · size on disk in Postgres, including indexes</p>
+      <p class="viz-sub">Every table for all 50 maps of the 2018 Boston Major, measured as size on disk in Postgres (indexes included)</p>
     </div>
   </div>
   <div class="map-box" id="cs-storage-box">
@@ -105,7 +111,7 @@ One more thing: there's no map image underneath. That faint gray floor plan is e
   <div class="viz-top">
     <div>
       <h3 class="viz-title" id="cs-round-title">The round that won the Major: tracks vs events</h3>
-      <p class="viz-sub">Grand Final, map 3, de_inferno, round 41 · Cloud9 (CT) vs FaZe Clan (T) · the background is every position sample of the map</p>
+      <p class="viz-sub">Grand Final, map 3 on Inferno, round 41: Cloud9 on CT, FaZe Clan on T. The gray background is every position sample from the whole map.</p>
     </div>
   </div>
   <div class="decade-bar">
