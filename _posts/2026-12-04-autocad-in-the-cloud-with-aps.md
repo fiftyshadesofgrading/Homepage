@@ -9,7 +9,7 @@ tags: [aps, design-automation, autocad, civil-3d, n8n, postgres, lisp]
 
 I do my best work in a hotel lobby café or an airport. There's something about being on the move: the enery of a transitional space excites me. In reality, I'm sitting by a giant hotel window looking out at the Atlantic, a short walk from the office. Hopping between the home office, jobsite, client meeting and coffee shop, I got curious (bored, honestly) about what I could offload to the cloud. Could I chuck in a drawing (`.dwg`) and get data out the other end?
 
-Overcaffeinated _perhaps_... the thing that still feels like magic: you drop a `.dwg` into a web form, and a minute later every layer property in that drawing (name, color, linetype, lineweight, on, frozen, locked, plot) is sitting in a database table you own. Nobody opened AutoCAD. No seat was used. The drawing was opened by a copy of AutoCAD running on Autodesk's servers.
+Overcaffeinated _(perhaps)_ the thing that still feels like magic: you drop a `.dwg` into a web form, and a minute later every layer property in that drawing (name, color, linetype, lineweight, on, frozen, locked, plot) is sitting in a database table you own. Nobody opened AutoCAD. No seat was used. The drawing was opened by a copy of AutoCAD running on Autodesk's servers.
 
 That's **Design Automation**, part of Autodesk Platform Services (APS, the platform formerly known as Forge). This post walks through getting it running from a homelab, the five things that tripped me up, and what changes when you try the same thing inside of your organization.
 
