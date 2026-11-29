@@ -173,3 +173,17 @@ details.tableview summary { cursor: pointer; font-size: .86rem; color: var(--ink
 .tick.strong { fill: var(--ink); font-weight: 600; }
 .cta { display: inline-block; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 16px; text-decoration: none; margin: 4px 0; }
 .cta:hover { background: var(--tape); border-color: var(--tape); color: var(--tape-ink); }
+
+/* ================= Data density post figures ================= */
+#cs-storage .bar-label { font: 500 13px var(--body); fill: var(--ink); }
+#cs-storage .bar-value { font: 600 12px var(--body); fill: var(--ink-soft); font-variant-numeric: tabular-nums; }
+#cs-storage .bar-row { cursor: default; outline: none; }
+#cs-storage .bar-row:hover rect:nth-of-type(2), #cs-storage .bar-row:focus rect:nth-of-type(2) { filter: brightness(.9); }
+#cs-round-box { background: var(--paper); border-radius: 12px; }
+#cs-round .evt { cursor: pointer; outline: none; }
+.legend .nd i.sw { width: 18px; height: 4px; border-radius: 2px; border: 0; }
+.kill-feed { margin-top: 10px; font-size: .85rem; }
+.kill-feed summary { cursor: pointer; color: var(--ink-soft); }
+.kill-feed table { border-collapse: collapse; margin-top: 6px; width: 100%; }
+.kill-feed th, .kill-feed td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--rule); }
+.kill-feed th { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }

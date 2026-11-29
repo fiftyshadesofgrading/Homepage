@@ -17,4 +17,5 @@ tools/
 ```
 
 - **waffle-house-weather/** `fetch-temps.mjs` refreshes the temperatures every 3 hours.
+- **data-density-game-vs-jobsite/** `cs_export.sql` pulls one map from the match database; `build.py` makes the figure data, the footprint map and the Datasette file.
 - **wild-turkey-comeback/** the BBS → PostGIS → map pipeline (see its README) and the map share card.
