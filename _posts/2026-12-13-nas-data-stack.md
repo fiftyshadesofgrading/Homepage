@@ -1,6 +1,6 @@
 ---
 published: true
-date: 2026-12-08
+date: 2026-12-13
 title: "A home NAS that runs a real data stack"
 description: "Postgres with PostGIS, a workflow scheduler, a small API worker and push alerts, all in containers on a consumer NAS, plus the backups that make it safe."
 kicker: "Homelab"
