@@ -50,7 +50,7 @@ Design Automation has its own vocabulary, and it clicks once you map it to thing
 | **WorkItem** | One run of an Activity against one drawing. |
 | **OSS bucket** | Autodesk's file storage. Drawings go in, results come out, via signed URLs. |
 
-## 4. Two workflows: set up once, run many times
+## 4. Set up once, run many times
 
 **Setup** (run once): list the engines and pick the newest, create a bucket, upload the LISP to it, and register the Activity with an alias like `prod`.
 
