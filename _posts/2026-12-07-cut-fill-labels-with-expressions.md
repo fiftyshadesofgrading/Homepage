@@ -51,8 +51,8 @@ FillHeight  IF({Surface Elevation}>0, 0.08/12, 0.0004/12)
 
 ![Civil 3D validation error: Text Height value 0.0000" out of range, enter a value greater than or equal to 0.0004" and less than or equal to 393.7008"](/assets/posts/cut-fill-labels-with-expressions/text-height-validation.png)
 
-![Civil 3D Edit Expression dialog with IF({Surface Elevation}>0,0.08/12,0) and the result formatted as Double](/assets/posts/cut-fill-labels-with-expressions/fill-height-expression.png)
-*An early version of the fill height expression. Swap that last `0` for `0.0004/12`.*
+![Civil 3D Edit Expression dialog with IF({Surface Elevation}>0,0.08/12,0.0004/12) and the result formatted as Double](/assets/posts/cut-fill-labels-with-expressions/fill-height-expression.png)
+*The fill height expression: 0.08" text when the surface is above zero, the minimum 0.0004" when it isn't.*
 
 > **Mind the units.** When an expression drives text height, the number is read in drawing units, not plotted inches, hence `0.08/12` for 0.08" text in a feet drawing. In a meters drawing, 2.5 mm text is `2.5/1000`. Check it at your plot scale before you roll it into a template.
 
