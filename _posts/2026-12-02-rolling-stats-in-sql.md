@@ -13,6 +13,9 @@ A pitcher's season ERA is a fine number for a baseball card. It's a terrible num
 
 Season totals hide slumps and hot streaks. A 14-day window shows them. Plot a 7-day ERA as a line over a whole season and you can see an injury, a mechanical fix, or a pitcher figuring out a new pitch, all as bends in the line.
 
+![Hot and cold leaderboards: hottest and coldest hitters over their last 10 games, and pitchers over their last 5 starts](/assets/posts/rolling-stats-in-sql/hot-and-cold.png)
+*Rolling windows on my stats site: OPS over each hitter's last 10 games, ERA over each pitcher's last 5 starts.*
+
 That's also where it got fun. Once every player had a row per day per window, the charts were nearly free. A trend panel in Grafana is one query:
 
 ```sql

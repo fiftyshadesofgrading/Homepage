@@ -79,6 +79,9 @@ Two more decisions worth making on purpose:
 
 A streak is "active" if its last game is the player's most recent counted game. Join the islands back to each player's latest game date and keep the ones that match. That's a nice daily "who's hot" list.
 
+![Auto-generated baseball insights: pitching runs, stolen base and strikeout paces, and hot hitters](/assets/posts/gaps-and-islands-streaks/insights.png)
+*Where this ends up: the rules engine on my stats site. Streak rules run alongside hot bats, paces and pitching runs, and write these cards every morning.*
+
 ## Where else this shows up
 
 Once you see it, it's everywhere outside baseball too:
