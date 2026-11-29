@@ -7,11 +7,9 @@ kicker: "Label styles"
 tags: [civil-3d, labels, expressions, surfaces]
 ---
 
-TK - need to add screenshots and also test the expression not evaluating to text. 
+Every grading plan eventually needs to answer the question "how deep is the cut here?" Civil 3D can answer it everywhere on the site, live, but its out-of-the-box answer looks like `-2.35`, which can easily get lost in the plans. To visulize the earthworks we can display **C 2.35** in one color and **F 1.10** in another.
 
-Every grading plan eventually needs to answer the question "how deep is the cut here?" Civil 3D can answer it everywhere on the site, live, but its out-of-the-box answer looks like `-2.35`, and nobody in the field wants to do sign math. They want **C 2.35** in one color and **F 1.10** in another.
-
-Expressions get you there without a single line of code.
+Expressions get you there without just a simple line of code.
 
 ## Step 1: let a volume surface do the subtraction
 
@@ -23,7 +21,7 @@ Make a TIN volume surface with existing ground as the base and finished grade as
 | negative | cut (finished grade is below existing) |
 | zero | no change |
 
-A spot elevation label placed on that surface already reports cut/fill depth. The rest is cosmetics, but it's the cosmetics that give the plan clarity.
+A spot elevation label placed on that surface already reports cut/fill depth. The rest is cosmetics, but it's the cosmetics that give the plan clarity. To display the cut fill extents on the triangles apply an elevation analysis style to the surface with range interval on a datum centerered at zero.
 
 ## Step 2: know what expressions can and can't do
 
@@ -31,8 +29,9 @@ Expressions live in the Settings tab under each label type, e.g. *Surface → La
 
 Two rules shape everything that follows:
 
-1. **An expression returns a number, never text.** It can't output "C" or "F". (TK check this in Civil 3D 2027)
-2. **That number can be shown in a label, or plugged into numeric style properties** such as text height or rotation.
+1. **An expression returns a number, never text.** It can't output "C" or "F".
+2. **That number can be shown in a label contents** such as the actual label display
+3. **That number can be used in numeric style parameters** such as text height or rotation.
 
 So you can't write one component that switches its prefix. Instead I write two components, one for cut and one for fill, and let an expression hide whichever one doesn't apply.
 
@@ -48,7 +47,7 @@ FillHeight  IF({Surface Elevation}>=0, 0.1/12, 0.00001)
 
 `Depth` drops the sign. The two height expressions return a real text height when they apply and a microscopic one when they don't. (Use a tiny number rather than zero; a text height of zero isn't a valid height.)
 
-> **Mind the units.** When an expression drives text height, the number is read in drawing units, not plotted inches, hence `0.1/12` for 0.1" text in a feet drawing. In a meters drawing, 2.5 mm text is `2.5/1000`. Check it at your plot scale before you roll it into a template.
+> **Mind the units.** When an expression drives text height, the number is read in drawing units, not plotted inches, hence `0.08/12` for 0.1" text in a feet drawing. In a meters drawing, 2.5 mm text is `2.5/1000`. Check it at your plot scale before you roll it into a template.
 
 ## Step 4: two components, two colors
 
