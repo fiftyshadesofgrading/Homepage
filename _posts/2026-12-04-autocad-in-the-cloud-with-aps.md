@@ -162,6 +162,6 @@ The homelab version is a proof of concept. Inside a firm, the tech is the same b
 - **Cost.** Check your plan before scaling up. Design Automation usage is metered on paid plans.
 - **Make the case with a demo.** A working pipeline on a real template answers more IT questions than a slide deck and can help get buy-in from leadership.
 
-The cloud engine is the same headless AutoCAD you already have on your desk, by the way. If you want to try the scripting side without any of the API plumbing, start with [accoreconsole](/blog/2026/12/03/accoreconsole/) on your own machine.
+The cloud engine is the same headless AutoCAD you already have on your desk, by the way. If you want to try the scripting side without any of the API plumbing, start with [accoreconsole](/blog/2026/12/02/accoreconsole/) on your own machine.
 
 The drawing never had to be opened by a person. That's the part that still feels like _magic_.

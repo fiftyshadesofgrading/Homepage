@@ -65,4 +65,4 @@ AUDIT Y
 QSAVE
 ```
 
-Run it with `SCRIPT` on one drawing. Prompts move around between versions, so walk through each line by hand once in your version before trusting the script. To run the same script on a whole folder of drawings without opening any of them, see my [accoreconsole post](/blog/2026/12/03/accoreconsole/).
+Run it with `SCRIPT` on one drawing. Prompts move around between versions, so walk through each line by hand once in your version before trusting the script. To run the same script on a whole folder of drawings without opening any of them, see my [accoreconsole post](/blog/2026/12/02/accoreconsole/).
