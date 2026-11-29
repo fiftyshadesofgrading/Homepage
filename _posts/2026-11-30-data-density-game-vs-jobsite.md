@@ -13,7 +13,7 @@ Years later I pulled every match from that Major into a database, mostly for fun
 
 ## I've been watching data for 25 years
 
-I've played Counter-Strike since the Half-Life mod days, and I still have the *Half-Life: Counter-Strike* CD-ROM with the disc in the case. 1.6 is where I really lived, usually as the entry fragger or the in-game leader: first through the door, or the one yelling where to go.
+I've played Counter-Strike since the Half-Life mod days, and I still have the *Half-Life: Counter-Strike* CD-ROM with the disc in the case. 1.6 is where I really lived, usually as the entry fragger or the in-game leader: first through the door, or the one making the strategic calls and orchestrating where to go.
 
 Here's the thing I didn't appreciate back then. There was no Twitch, and nobody was streaming video of a match. To watch the pros, you launched the game and joined the broadcast, and your own copy of Counter-Strike rebuilt the match from a stream of data. Same with demos: you didn't download a video, you downloaded the match, and the game played it back. We were watching a data feed the whole time.
 
@@ -75,7 +75,7 @@ ORDER BY pg_total_relation_size(relid) DESC;
 
 ## The comparison
 
-A "tick" is one step of the server's simulation. In CS:GO, Valve's own matchmaking servers ran at 64 ticks a second, while pro LAN events and the competitive third-party services like FACEIT run at 128. A Major on LAN is the 128 case. With round numbers, for one player over a ~45-minute map:
+A "tick" is one step of the server's simulation. In CS:GO, Valve's own matchmaking servers ran at 64 ticks a second, while pro LAN events and the competitive third-party services like FACEIT run at 128. A Major on LAN is the 128-tick case. With round numbers, for one player over a ~45-minute map:
 
 | Source | Rate | Duration | Samples |
 |---|---|---|---|
@@ -204,14 +204,14 @@ The whole Grand Final decider is in a 5 MB SQLite file: rounds, players, kills, 
 
 <p markdown="0"><a class="cta" href="https://lite.datasette.io/?install=datasette-charts&amp;url=https://fiftyshadesofgrading.com/assets/posts/data-density-game-vs-jobsite/cs-grand-final.db" target="_blank" rel="noopener">Open the Grand Final in Datasette Lite →</a></p>
 
-Some questions to start with: who got the most kills with the AWP, which rounds went to a clutch, and how far each player ran in round 41.
+Some questions to start with: who got the most kills with the AWP, which rounds went to a clutch, and how far each player ran in round 41?
 
 ## Sample at the rate the decision needs
 
 The right sampling rate isn't "as fast as the hardware allows". It's as fast as the decision you're making needs:
 
 - **Blade control** needs fast, precise positions (several per second, with RTK corrections), because the machine is cutting to grade in real time and the GPS is tied to a high frequency clock.
-- **Worker safety** (is someone in the swing radius?) needs positions every second or so, and needs them *now*, not tomorrow. A contractor I worked for piloted worker tracking on its jobsites back around 2016. It was a proof of concept, but if it changes how people behave on site, does it need to be more than that? Keeping folks safe was the name of the game. We even stretched every morning in the VDC office, right along with our colleagues and friends out on the site!
+- **Worker safety** (is someone in the swing radius?) needs positions every second or so, and needs them *now*, not tomorrow. A contractor I worked for piloted worker tracking on its jobsites back around 2016. It was a powerful proof of concept, but if it changes how people behave on site, does it need to be more than that? Keeping folks safe was the name of the game. We even stretched every morning in the VDC office, right along with our colleagues and friends out on the site!
 - **Productivity and progress** (how much did we move today?) are fine with a position every few seconds, or a summary at the end of the shift.
 - **Fleet tracking** (where the heck is the excavator?) is fine at once a minute.
 
