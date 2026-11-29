@@ -1,6 +1,6 @@
 ---
 published: true
-date: 2026-12-15
+date: 2026-12-18
 title: "Proxy objects and the consultant file that won't behave"
 description: "Why a drawing from someone else's software shows boxes you can't edit, what an object enabler is, and how to hand files to people without Civil 3D."
 kicker: "AutoCAD nuts and bolts"
