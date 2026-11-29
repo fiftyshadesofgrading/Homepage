@@ -1,6 +1,6 @@
 ---
 published: true
-date: 2026-12-03
+date: 2026-12-02
 title: "AutoCAD without AutoCAD: accoreconsole"
 description: "Every AutoCAD install ships a headless command-line version that runs scripts against drawings without opening the program. Batch-fixing a folder of DWGs becomes one line."
 kicker: "AutoCAD nuts and bolts"
