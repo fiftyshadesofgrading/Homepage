@@ -79,6 +79,9 @@ Two more decisions worth making on purpose:
 
 A streak is "active" if its last game is the player's most recent counted game. Join the islands back to each player's latest game date and keep the ones that match. That's a nice daily "who's hot" list.
 
+![NL Central final standings with a STRK column: Brewers W5, Cubs W1, Pirates W1, Cardinals L4, Reds L1](/assets/posts/gaps-and-islands-streaks/nl-central-standings.png)
+*The same idea for teams: the STRK column in my standings is an active streak, the last island of wins or losses. The Brewers closed the season on five straight.*
+
 ![Auto-generated baseball insights: pitching runs, stolen base and strikeout paces, and hot hitters](/assets/posts/gaps-and-islands-streaks/insights.png)
 *Where this ends up: the rules engine on my stats site. Streak rules run alongside hot bats, paces and pitching runs, and write these cards every morning.*
 
