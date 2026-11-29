@@ -7,7 +7,7 @@ kicker: "Opinion"
 tags: [data, gnss, machine-control, data-engineering]
 ---
 
-I wish I could tell you this post started with deep thoughts about IoT sensors and jobsite data streams. That would be a lie. It started at the Counter-Strike Major in Boston in 2018, the ELEAGUE Major, with the playoffs at the Agganis Arena (site of the first Beanpot championship I saw live). That's where I met one of the sharpest software engineers I know, a Ruby fan with strong opinions about code quality, and we've been best buds ever since. When most of the crowd is teenage gamers, the adults find each other fast: the dads, the young professionals, and the folks ordering double Woodford's bourbons at 11 a.m. This is still a nerdy blog, right?!
+I wish I could tell you this post started with deep thoughts about IoT sensors and jobsite data streams. That would be a lie. It started as I was recminiscing about watching the Counter-Strike ELEAGE Major in 2018, with the playoffs at the Agganis Arena in Boston. That's where I met one of the sharpest software engineers I know, a Ruby fan with strong opinions about code quality, and we've been best buds ever since. When most of the crowd is teenage gamers, the adults find each other fast: the dads, the young professionals, and the folks ordering double Woodford's bourbons at 11 a.m. This is still a nerdy blog, right?!
 
 Years later I pulled every match from that Major into a database, mostly for fun, right as I was planning a GPS machine-control demo. Thinking about both at once led to a comparison I can't stop thinking about: **one competitive match records about as many position samples as a week or two of tracking a worker on a jobsite, or a full shift of a dozer running machine control.**
 
