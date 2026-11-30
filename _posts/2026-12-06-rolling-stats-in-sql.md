@@ -43,9 +43,11 @@ ROUND(SUM(earned_runs) * 9.0 / NULLIF(SUM(innings_pitched), 0), 2) AS era
 
 One baseball-data gotcha while I'm at it: box scores write innings as `6.1` and `6.2`, meaning six and a third and six and two thirds. That's notation, not decimals. Convert to outs (6.1 → 19 outs) before you add anything up, and back to innings at the end.
 
-## Window frames by date, not by row
+## Window frames: by date or by row
 
-SQL window functions can do this on the fly, and the frame you pick matters:
+SQL window functions can do this on the fly, and the frame you pick decides what question you're answering. There are two kinds, and both are right, for different questions.
+
+**By date (`RANGE`)** answers "how has he done over the last two weeks?":
 
 ```sql
 SUM(earned_runs) OVER (
@@ -54,7 +56,25 @@ SUM(earned_runs) OVER (
 )
 ```
 
-`RANGE` with an interval means "the last 14 calendar days". `ROWS BETWEEN 13 PRECEDING AND CURRENT ROW` means "the last 14 *appearances*", and for a starting pitcher who goes every fifth day, that's more than two months. Off days, rest days and the All-Star break all vanish with `ROWS`. If the question is about time, frame by time.
+That's the last 14 calendar days, however many games fit in them. A starter might have pitched twice, or three times, or not at all if he was on the injured list.
+
+**By row (`ROWS`)** answers "how has he done over his last five starts?":
+
+```sql
+SUM(earned_runs) OVER (
+  PARTITION BY pitcher_id ORDER BY game_date
+  ROWS BETWEEN 4 PRECEDING AND CURRENT ROW
+)
+```
+
+That's the last five appearances, however long they took. For a starter on a five-day rotation, five starts is about three and a half weeks. Off days, rest days and the All-Star break simply don't count.
+
+So pick the frame that matches how the question is asked:
+
+- **"Last N games" or "last N starts"** is about appearances, so use `ROWS`. Starters work in turns, not days, so "last 5 starts" compares every starter fairly. That's how the Hot Arms list on my stats site works.
+- **"Last 7 / 14 / 30 days"** is about the calendar, so use `RANGE`. It's the right choice for "who's hot this week?" and for anything you'll line up against dates, like a trend chart.
+
+The trap is mixing them up: a `ROWS` frame on a 14-row window *sounds* like two weeks, but for a starter it's more than two months.
 
 ## A daily stats table
 
