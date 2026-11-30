@@ -44,8 +44,6 @@ A hybrid, split by how much the object matters:
 
 That gives you strict standards where the plans depend on them, and flexibility where a project throws you something new.
 
-Contours are the one people argue about. I keep majors and minors on named layers, because contour visibility is the thing every grading set toggles most. If you'd rather go all-in on layer 0, the alternative is a separate surface style per display need, which is more styles and more swapping.
-
 ## Check your template in a minute
 
 Scan every style for which components sit on 0 and which don't. I'm building a template report tool that does exactly that! I'll write it up once it's ready to share, so stay tuned.
