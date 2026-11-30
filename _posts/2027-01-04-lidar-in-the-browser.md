@@ -42,8 +42,8 @@ Version 2 of the converter writes just three files (the metadata, the hierarchy 
 
 Before converting:
 
-- **Crop first.** Convert the site, not the whole tile set. The limit box from the ReCap post, or a clip in your LiDAR tool of choice, pays off again here.
-- **Decide on classes.** A ground-only cloud is small and clean. Keeping buildings and vegetation looks better and lets viewers toggle classes. TK: compare file sizes for both on the same site.
+- **Crop first.** Convert the site, not the whole tile set. The limit box from the ReCap processing, or a clip in your LiDAR tool of choice, pays off again here.
+- **Decide on classes.** A ground-only cloud is small and clean. Keeping buildings and vegetation looks better and lets viewers toggle classes.
 - **Keep the coordinates.** The converter stores an offset, so real-world state plane or UTM coordinates survive the trip. The coordinate readout in the viewer will be in the cloud's units.
 
 ### The page
