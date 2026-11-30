@@ -16,15 +16,15 @@ TK notes:
 
 A Civil 3D structure knows its rim elevation, its sump depth and which pipes connect to it. It has no idea who owns it, what year it went in, or what the owner's asset ID is going to be. Somebody always asks for that stuff, usually at the end of the project, usually in a spreadsheet. Property sets are where it belongs instead: right on the object, in the model, where it can't drift away from the geometry.
 
-## Where did Property Set Definitions come from
+## Where did Property Set Definitions come from?
 
 Property sets aren't a Civil 3D invention. They came over from the architecture side, Architectural Desktop and then AutoCAD Architecture, where they're the engine behind door and window schedules. There, property set definitions feed schedule tables, drive "smart" tags, and can even override how objects display.
 
-Civil 3D is built on the same AEC foundation, so it inherited the whole system: same Style Manager, same commands. Anyone who learned property sets in AutoCAD Architecture will feel right at home. Anyone who only ever used Civil 3D has probably scrolled right past the **Extended Data** tab on the Properties palette and never clicked it.
+Civil 3D is built on the same AEC foundation, so it inherited the whole system: same Style Manager, same commands. Anyone who learned property sets in AutoCAD Architecture will feel right at home. Anyone who only ever used Civil 3D has probably scrolled right past the **Extended Data** tab on the Properties palette and never clicked it. And I feel for the poor user who thinks the `STYLEMANAGER` command will help define feature styles (it doesn't).
 
 Some vocabulary first:
 
-- A **property set definition** is the template: a named group of properties and the object types it applies to.
+- A **property set definition** is the template: a named group of properties and the object types they apply to.
 - A **property set** is that template attached to an actual object, holding that object's values.
 - **Manual properties** are typed in by a person, and the value is saved with the object.
 - **Automatic properties** come from the object itself, like a 3D solid's volume.
@@ -34,7 +34,7 @@ Some vocabulary first:
 
 **Define one.** Go to **Manage tab → Property Set Data panel → Define Property Sets**. That opens the Style Manager. Right-click **Property Set Definitions → New**, then:
 
-1. On the **Applies To** tab, pick the object types. Be stingy here. Autodesk itself recommends narrowing the list to keep performance up.
+1. On the **Applies To** tab, pick the object types. Be stingy here. Autodesk recommends narrowing the list to keep performance up.
 2. On the **Definition** tab, add your properties.
 
 Say you need a storm structure definition: Owner, Material, Install Year, Asset ID (all manual), plus the structure's name and rim elevation as automatic properties so they ride along in every export. TK: swap in a real one.
@@ -61,7 +61,7 @@ Getting data into the model is the easy part. Getting it back out, reviewed and 
 
 TK screenshot: Project Explorer with property set columns.
 
-**Standardized Data Tool (many drawings).** A real project isn't one drawing. The Standardized Data Tool for Civil 3D pulls property set data from many drawings into one Excel file, and it can push your edits from that Excel file back into the drawings. It's free for licensed Civil 3D users and installs through Autodesk Access. This is the one for "send the asset spreadsheet to the client, let them fill in the blanks, and put their answers back in the model." TK: your SDT story, if you want to tell it.
+**Standardized Data Tool (many drawings).** A real project isn't one drawing. The Standardized Data Tool for Civil 3D pulls property set data from many drawings into one Excel file, and it can push your edits from that Excel file back into the drawings. It's free for licensed Civil 3D users and installs through Autodesk Access. This is the one for "send the asset spreadsheet to the client, let them fill in the blanks, and push their answers back in the model." TK: your SDT story, if you want to tell it.
 
 **Code and Dynamo.** If you're scripting, the .NET API for property data lives in `AecPropDataMgd.dll` in the `ACA` folder of the install. It's a sixth reference on top of the five from [my VS Code setup post](/blog/2026/12/19/civil-3d-plugins-in-vs-code/). Dynamo for Civil 3D can read and write property sets too, which is often the faster route for a one-off mapping job.
 
