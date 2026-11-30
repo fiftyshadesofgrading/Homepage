@@ -105,7 +105,7 @@ Add a hundred workers tagged at 1 Hz and that's another 720 million. My whole Ma
 
 ## Tracks vs events, drawn
 
-Here's one round, and not just any round. Round 41 of the Grand Final decider on Inferno: Cloud9 on CT, up 21–19, one round away from clinching their first Major. Every line is a player's track, sampled 8 times a second. The ✕s and the bomb are the events. Hover over anything.
+Here's one round, and not just any round. Round 41 of the Grand Final, overtime in the decider on Inferno: Cloud9 on CT, up 21–19, one round away from clinching their first Major. Every line is a player's track, sampled 8 times a second. The ✕s and the bomb are the events. Hover over anything.
 
 One more thing: there's no map image underneath. That faint gray floor plan is every position sample from all 41 rounds of the map, drawn as dots. **The players' footsteps draw Inferno on their own.**
 
