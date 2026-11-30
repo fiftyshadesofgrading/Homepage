@@ -30,4 +30,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-# Sitemap: https://fiftyshadesofgrading.com/sitemap.xml
+Sitemap: https://fiftyshadesofgrading.com/sitemap.xml
