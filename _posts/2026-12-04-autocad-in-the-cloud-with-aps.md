@@ -7,7 +7,7 @@ kicker: "Automation"
 tags: [aps, design-automation, autocad, civil-3d, n8n, postgres, lisp]
 ---
 
-I do my best work in a hotel lobby café or an airport. There's something about being on the move: the enery of a transitional space excites me. In reality, I'm sitting by a giant hotel window looking out at the Atlantic, a short walk from the office. Hopping between the home office, jobsite, client meeting and coffee shop, I got curious (bored, honestly) about what I could offload to the cloud. Could I chuck in a drawing (`.dwg`) and get data out the other end?
+I do my best work in a hotel lobby café or an airport. There's something about being on the move: the energy of a transitional space excites me. In reality, I'm sitting by a giant hotel window looking out at the Atlantic, a short walk from the office. Hopping between the home office, jobsite, client meeting and coffee shop, I got curious (bored, honestly) about what I could offload to the cloud. Could I chuck in a drawing (`.dwg`) and get data out the other end?
 
 Overcaffeinated _(perhaps)_ the thing that still feels like magic: you drop a `.dwg` into a web form, and a minute later every layer property in that drawing (name, color, linetype, lineweight, on, frozen, locked, plot) is sitting in a database table you own. Nobody opened AutoCAD. No seat was used. The drawing was opened by a copy of AutoCAD running on Autodesk's servers.
 
@@ -44,7 +44,7 @@ Design Automation has its own vocabulary, and it clicks once you map it to thing
 
 | Term | What it is |
 |---|---|
-| **Engine** | A version of AutoCAD running headless in the cloud. Pick the newest one listed for your account. |
+| **Engine** | A headless version of AutoCAD running in the cloud. Pick the newest one listed for your account. |
 | **AppBundle** | Compiled code (a .NET plugin, say) zipped up and registered. A LISP-only job can skip it and pass the `.lsp` in as an input file, which is what I did. |
 | **Activity** | A saved "recipe": which engine, which AppBundle, what command to run, which files go in and come out. |
 | **WorkItem** | One run of an Activity against one drawing. |
@@ -54,7 +54,7 @@ Design Automation has its own vocabulary, and it clicks once you map it to thing
 
 **Setup** (run once): list the engines and pick the newest, create a bucket, upload the LISP to it, and register the Activity with an alias like `prod`.
 
-**Run** (every drawing):
+**Run** (as often as needed):
 
 1. An n8n form takes the `.dwg` upload.
 2. Upload it to the bucket through a signed URL.
