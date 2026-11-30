@@ -43,7 +43,3 @@ A hybrid, split by how much the object matters:
 3. **Object Layers reviewed and set in the template,** so whatever gets created lands on the right layer without anyone having to think about it.
 
 That gives you strict standards where the plans depend on them, and flexibility where a project throws you something new.
-
-## Check your template in a minute
-
-Scan every style for which components sit on 0 and which don't. I'm building a template report tool that does exactly that! I'll write it up once it's ready to share, so stay tuned.
