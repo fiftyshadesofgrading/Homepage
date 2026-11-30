@@ -17,6 +17,9 @@ I've played Counter-Strike since the Half-Life mod days, and I still have the *H
 
 Here's the thing I didn't appreciate back then. There was no Twitch, and nobody was streaming video of a match. To watch the pros, you launched the game and joined the broadcast, and your own copy of Counter-Strike rebuilt the match from a stream of data. Same with demos: you didn't download a video, you downloaded the match, and the game played it back. We were watching a data feed the whole time.
 
+![The ELEAGUE Major stage in Boston: two giant screens showing a player's view over the FaZe Clan booth, arena lights glowing red](/assets/posts/data-density-game-vs-jobsite/boston-major-arena.jpg)
+*The view from my seat at the Boston Major in 2018. Every frame on those screens was rebuilt from the same kind of data stream I'm about to pull apart.*
+
 ## The dataset
 
 The matches are from a Counter-Strike Major played in Boston in 2018. Every match was recorded as a demo file, and a demo isn't a video. It's the server's whole simulation, tick by tick: every player's position, view angle, health, money and weapon, every grenade's arc, every shot and every kill. Each map is a couple hundred megabytes compressed, and two to four times that unpacked. That's a lot of data for an hour of competitive fun!
