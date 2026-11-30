@@ -44,7 +44,7 @@ One Civil 3D catch: `PURGE` only cleans up AutoCAD's named objects and doesn't t
 
 ## Excessive references
 
-External references and data references should be used throughout a project with care. How you overlay or attach XREFs, and make sure each model has access to the information it needs, matters a lot. Avoid loading a file down with references: be selective, and use data references where possible. Pipe networks and pressure networks in particular can bog down a file, especially when they come in through a reference.
+External references and data references should be used throughout a project with care. How you overlay or attach XREFs, and make sure each model has access to the information it needs, matters a lot. Avoid bogging a file down with references: be selective, and use data references where possible. Gravity Pipe and Pressure Pipe networks in particular can gum up a file, especially when they come in through a reference.
 
 Raster and PDF underlays can be another pain point for users, causing files to feel heavy, laggy and awkward to pan or zoom. One fix for imagery is to downsample the image to reduce its overall size. Also consider converting TIFFs to PNG format. For PDF underlays, it may save overhead to use `PDFIMPORT` to bring the vector PDF geometry into the AutoCAD environment, and then detach the reference. 
 
