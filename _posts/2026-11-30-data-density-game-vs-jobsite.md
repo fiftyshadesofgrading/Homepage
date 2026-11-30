@@ -239,3 +239,7 @@ Construction is about to have the data volume problems that games and sports alr
 4. **Keep the derived stuff in the database,** where it can be queried, joined to the design surface and mapped.
 
 A match file is a nice, contained way to practice all of this. The jobsite version is the same problem with mud on it.
+
+---
+
+*Counter-Strike, CS:GO, CS2, Half-Life and Steam are trademarks of Valve Corporation. This is a fan project and isn't affiliated with or endorsed by Valve. The match data comes from the event's public demo files, and the map is drawn from player positions, not Valve's artwork.*
