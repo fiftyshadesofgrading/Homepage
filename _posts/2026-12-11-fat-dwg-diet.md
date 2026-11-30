@@ -40,15 +40,33 @@ Drawings that have been anywhere near a MicroStation file (a DGN import, or a DW
 
 `PURGE` has an option for it: tick **Orphaned data** in the dialog, or at the command line `-PURGE` → `O`. If you work with DOT or federal files that came out of MicroStation, this is often the one that matters most.
 
+Note that the `PURGE` command does not run on Civil 3D, use `PURGESTYLES` instead. Use with extreme caution.
+
 ## Excessive references
 
 External references and data references should be used throughout a project with care. How you overlay or attach XREFs, and make sure each model has access to the information it needs, matters a lot. Avoid loading a file down with references: be selective, and use data references where possible. Pipe networks and pressure networks in particular can bog down a file, especially when they come in through a reference.
 
-## The usual suspects
+Raster and PDF underlays can be another pain point for users, causing files to feel heavy, laggy and awkward to pan or zoom. One fix for imagery is to downsample the image to reduce its overall size. Also consider converting TIFFs to PNG format. For PDF underlays, it may save overhead to use `PDFIMPORT` to bring the vector PDF geometry into the AutoCAD environment, and then detach the reference. 
+
+## The suspects
 
 - **Unused blocks, anonymous blocks, layers, styles and linetypes:** `-PURGE` → `A` (All) → `*` → `N`. Run it two or three times, because purging one thing can free up something it was holding (a block that used a layer that used a linetype).
+- **Exploded Blocks or Dimensions:** these entities are meant to be grouped together and greatly increase the efficiency of a drawing. Avoid exploding blocks.
+- **Block Basepoints & Dynamic Blocks:** blocks with an extremely distance basepoint may behave like a giant object, something to avoid. Blocks using visibility states or block tables should be mindful of the geometry and logic found within.
+- **AEC Proxy Objects:** AutoCAD Architecture & Civil 3D users, as well as MEP consultants should be intimately familiar with the `EXPORTTOAUTOCAD` and use it where required. Proxy Objects put and undue strain on file opening and usability. 
+- **Unused Layer Filters:** if you have hundreds or a thousand layer filters, this can increase file size and have a impact on any references.
+- **Civil 3D Surfaces & Corridors:** in Civil 3D the surface and corridor features both deliver oodles of data and graphics. These have a massive impact on the performance of a file. Consider reducing the number of triangles/points used in the surface and adjust the corridor frequency until the desired resolution is found.
+- **Automatic Rebuilds:** it may be tempting to leave both corridors and surfaces to 'Rebuild Automatically...' so that you never have to worry about those features staying up to date. You will learn quickly that those features can bring your machine to a stop, even for the smallest of edits. I recommend leaving this turned off and monitoring the Prospector for any out of date items. 
 - **Errors:** `AUDIT` → `Y` fixes what it finds. If a drawing won't open cleanly, `RECOVER` is the heavier version.
-- **The last resort:** `-WBLOCK` the whole drawing (`*`) out to a new file. Only what's actually used gets written. Open the new file and check it carefully before you throw away the old one. This technique can be used to rewrite an entire Civil 3D project drawing database.
+- **Excessive Viewports:** floating viewports on layouts do add a level of overhead to a drawing. A drawing with (god forbid) hundreds of viewports will grind to a halt.
+- **OLE-linked Excel:** users have noticed that linked tables can add to the amount of time required to open a file by a huge amount. Be deliberate when pulling in data references such as this.
+- **Constraint Nodes**
+- **3D Solid history**
+- **Hatch Density:** can be controlled with `HPMAXLINES`
+
+
+## The last resort
+`-WBLOCK` the whole drawing (`*`) out to a new file. Only what's actually used gets written. Open the new file and check it carefully before you throw away the old one. This technique can be used to rewrite an entire Civil 3D project drawing database.
 
 ## One script for all of it
 
