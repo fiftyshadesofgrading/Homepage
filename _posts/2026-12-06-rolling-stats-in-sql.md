@@ -107,3 +107,7 @@ All of them follow the sum-first rule:
 Two of those need numbers from outside the box score. The **FIP constant** puts FIP on the same scale as ERA and changes every season, so it lives in a config table instead of the query. The **wOBA weights** also change by season.
 
 And a confession on OPS+: the real version compares on-base and slugging separately to league average and adjusts for the ballpark. Mine is a shortcut, OPS divided by league OPS. It's close enough for trend lines, and I label it so nobody mistakes it for the real thing.
+
+## Learn by doing
+
+Every programming book and every good mentor says the same thing: the best way to learn is by doing. The MLB API hands you an enormous, free, constantly updating data set, which makes it the perfect playground. Everything in this post came from fooling around with it: SQL, PostGIS, Grafana, Datasette and a scheduler to keep it all running. Pick a data set you actually care about, and the lessons stick.
