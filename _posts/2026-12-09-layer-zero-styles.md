@@ -36,11 +36,13 @@ Civil 3D objects behave a lot like blocks. Each object sits on a layer, set by *
 
 ## What I'd actually do
 
-A hybrid:
+A hybrid, split by how much the object matters:
 
-1. **Layer 0** for the main linework of alignments, profiles, corridors, pipes and structures.
-2. **Named layers** for components people genuinely need to toggle on their own: surface triangles, borders, contour majors and minors, points, profile view grids.
-3. **Object Layers** set in the template so new objects land on the right layer without anyone thinking about it.
+1. **Named-layer styles for the objects the design hangs on.** The main centerline alignments, the design profiles, the pipe networks that carry the project. These are known up front, they show up on every sheet, and they deserve styles with hard-wired, standard layers that nobody has to think about.
+2. **A few layer-0 styles for everything else.** Offset alignments, a profile for soil borings, a one-off utility run. These pick up their layer when they're created (from Object Layers, or from the layer settings in the pipe network's properties), so one flexible style covers them all instead of a new style for every variation.
+3. **Object Layers reviewed and set in the template,** so whatever gets created lands on the right layer without anyone having to think about it.
+
+That gives you strict standards where the plans depend on them, and flexibility where a project throws you something new.
 
 Contours are the one people argue about. I keep majors and minors on named layers, because contour visibility is the thing every grading set toggles most. If you'd rather go all-in on layer 0, the alternative is a separate surface style per display need, which is more styles and more swapping.
 
