@@ -9,9 +9,8 @@ tags: [civil-3d, data, property-sets, project-explorer]
 
 <!--
 TK notes:
-- Screenshots: Style Manager with a definition open, the Extended Data tab on a structure, Project Explorer with the property set columns showing.
+- Screenshot: Project Explorer with the property set columns showing.
 - Decide how much of your own SDT story to tell (keep it anonymous: no employer names).
-- Swap my example storm structure property set for one from a real deliverable if you have one.
 -->
 
 A Civil 3D structure knows its rim elevation, its sump depth and which pipes connect to it. It has no idea who owns it, what year it went in, or what the owner's asset ID is going to be. Somebody always asks for that stuff, usually at the end of the project, usually in a spreadsheet. Property sets are where it belongs instead: right on the object, in the model, where it can't drift away from the geometry.
@@ -34,10 +33,18 @@ Some vocabulary first:
 
 **Define one.** Go to **Manage tab → Property Set Data panel → Define Property Sets**. That opens the Style Manager. Right-click **Property Set Definitions → New**, then:
 
-1. On the **Applies To** tab, pick the object types. Be stingy here. Autodesk recommends narrowing the list to keep performance up.
+1. On the **Applies To** tab, pick the object types. Be stingy here. Autodesk recommends narrowing the list to keep performance up. The list is long, so type in the filter box at the top instead of scrolling.
 2. On the **Definition** tab, add your properties.
 
-Say you need a storm structure definition: Owner, Material, Install Year, Asset ID (all manual), plus the structure's name and rim elevation as automatic properties so they ride along in every export. TK: swap in a real one.
+Here's mine, a **Structure Data** definition for storm structures. It applies to one object type: Structure.
+
+![Style Manager, Applies To tab: the Structure Data property set definition filtered to "Structure" with only the Structure box checked](/assets/posts/property-sets-and-explorer/applies-to.png)
+
+It has four manual properties: Owner and Material as text, Year_Install as an integer with a default of 2000, and Asset_ID as text with a default of `XXX-XXXX-XXXXX`. That default is a format hint, so whoever fills it in can see what an ID is supposed to look like.
+
+![Style Manager, Definition tab: Owner, Material, Year_Install and Asset_ID properties with their types and defaults](/assets/posts/property-sets-and-explorer/definition.png)
+
+Keep property names free of spaces (hence `Year_Install`). The description column is what people read, so put the friendly name there.
 
 For fields people tend to type five different ways ("RCP", "R.C.P.", "Reinforced Concrete"), use a **List Definition** and give the manual property a pick list. Your future self, filtering a spreadsheet, will thank you.
 
@@ -45,13 +52,17 @@ Build your definitions once and save them in your template, the same as your sty
 
 **Attach it.** Select the objects, open the Properties palette, go to the **Extended Data** tab and click **Add Property Sets**. If the button is greyed out, either no definition applies to what you selected or it's already attached. To skip the clicking, set `AECPSDAUTOATTACH` to on and Civil 3D attaches matching definitions automatically.
 
+It works on a whole selection too. I selected all 30 structures in the drawing and attached Structure Data to every one of them in a single click.
+
 **Label with it.** Since the 2017 enhancements, the label composer has a property data option, so a pipe label can show "Owner: City" straight from the property set. The data and the annotation can't disagree, because they're the same data.
 
 **Send it downstream.** Property set data travels with your objects when you export to IFC or Navisworks. That's the difference between a coordination model and a coordination model the owner can actually use.
 
 **One gotcha with formulas.** Formula properties are written in VBScript and reach into Civil 3D objects through the COM API. That API is tied to a specific Civil 3D version, so a formula that works this year may need editing after an upgrade. Keep formulas simple and write down what they do.
 
-TK screenshot: Extended Data tab on a structure.
+![Properties palette, Extended Data tab on a structure: the Structure Data property set with Asset_ID 123-4567-10101, Material Precast Concrete, Owner Aquaman, Year_Install 2017](/assets/posts/property-sets-and-explorer/extended-data.png)
+
+Yes, the owner is Aquaman. It's a storm structure. He has jurisdiction.
 
 ## What can you do with Property Set Data
 
