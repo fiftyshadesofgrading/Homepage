@@ -9,7 +9,7 @@ tags: [civil-3d, autocad, csharp, dotnet, vs-code, automation]
 
 <!--
 TK notes:
-- Screenshots: VS Code with the project open, the HELLOCIVIL output on the command line, a breakpoint hit while attached.
+- Screenshots: a breakpoint hit while attached (optional: VS Code with the project open).
 - "What bit me" section: swap in your own war stories, keep or cut the ones I seeded from our earlier sessions.
 - Confirm the PackageContents.xml Platform value on 2027 before this goes live.
 - Paths assume a default C:\Program Files\Autodesk\AutoCAD 2027 install.
@@ -131,7 +131,7 @@ The DLL lands in `bin\Debug\net10.0-windows\`.
 
 If you get a security warning about an unsigned file, that's `SECURELOAD` doing its job. Add your build folder to **Trusted Locations** (Options → Files) for development, not your whole Downloads folder.
 
-TK screenshot: command line output.
+![Civil 3D command line: NETLOAD, then HELLOCIVIL, then "Hello from Civil 3D. This drawing has 12 alignment(s)."](/assets/posts/civil-3d-plugins-in-vs-code/hellocivil-command-line.png)
 
 ## Debug it
 
