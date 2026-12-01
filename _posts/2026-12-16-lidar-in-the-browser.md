@@ -40,6 +40,16 @@ PotreeConverter.exe C:\lidar\site_ground.laz -o C:\lidar\potree\site
 
 Version 2 of the converter writes just three files (the metadata, the hierarchy and one big octree file) instead of the thousands of tiny files older versions made. Much friendlier to copy and upload.
 
+### Where that octree came from
+
+The trick isn't new, and it didn't start in a browser. It came out of a graphics lab at TU Wien, where people were trying to look around laser scans of a Roman catacomb: about 2 billion points and 12 km of tunnels.
+
+- **[Out-of-Core Selection and Editing of Huge Point Clouds](https://www.cg.tuwien.ac.at/research/publications/2011/scheiblauer-2011-cag/)** (Scheiblauer and Wimmer, 2011) introduced the **modifiable nested octree**. Every node holds a thinned-out sample of the cloud, each level down adds detail, and every original point lives in exactly one node: no duplicates, no made-up points. "Modifiable" means you could select, delete and add points without rebuilding the whole thing.
+- **[Interactions with Gigantic Point Clouds](https://www.cg.tuwien.ac.at/research/publications/2014/scheiblauer-thesis/)** (Scheiblauer's 2014 PhD thesis) is the deep version, built into a desktop viewer called Scanopy.
+- **[Potree: Rendering Large Point Clouds in Web Browsers](https://www.cg.tuwien.ac.at/research/publications/2016/SCHUETZ-2016-POT/)** (Schuetz's 2016 master's thesis) took that structure into the browser. He dropped the editing, since a viewer doesn't need it, and made two big changes. Points are thinned with Poisson-disk sampling (an even minimum spacing that halves each level) instead of a grid. And the hierarchy itself is split into its own little octree, so the browser doesn't have to download a map of millions of nodes before it can draw anything.
+
+So when you run PotreeConverter on your site, you're building a fifteen-year-old research data structure, tuned for slow networks. I like that.
+
 Before converting:
 
 - **Crop first.** Convert the site, not the whole tile set. The limit box from the ReCap processing, or a clip in your LiDAR tool of choice, pays off again here.
