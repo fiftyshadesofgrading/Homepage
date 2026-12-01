@@ -149,7 +149,7 @@ WHERE a.l IS DISTINCT FROM b.l
 ORDER BY status, layer;
 ```
 
-I tested it on a publicly available government CAD standards template, and the same pattern ran two more jobs: plotting a drawing to PDF with Autodesk's stock plot activity, and a custom LISP that plots every paper-space layout to its own named PDF.
+I tested it on a publicly available government CAD standards template, and used the results to compare project drawings against the standard. The same pattern ran two additional jobs in the cloud: plotting a drawing to PDF with Autodesk's default plotter activity, and a custom LISP routine that plots every paper-space layout to its own named PDF.
 
 ## Doing this inside a company
 
