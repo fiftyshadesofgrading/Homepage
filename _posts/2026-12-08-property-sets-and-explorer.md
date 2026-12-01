@@ -1,6 +1,6 @@
 ---
-published: false
-date: XXXX-XX-XX
+published: true
+date: 2026-12-08
 title: "Property Sets: when even more data is required"
 description: "Setting up and assigning Property Set Definitions as well as using Project Explorer to export data."
 kicker: "Civil 3D Property Set Definitions"
