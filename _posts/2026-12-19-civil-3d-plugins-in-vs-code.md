@@ -1,17 +1,11 @@
 ---
-published: false
+published: true
 date: 2026-12-19
 title: "Building Civil 3D plugins in VS Code"
 description: "No Visual Studio required: the .NET SDK, one project file, a HELLO command, and a debugger attached to Civil 3D. Plus the things that bit me along the way."
 kicker: "Civil 3D automation"
 tags: [civil-3d, autocad, csharp, dotnet, vs-code, automation]
 ---
-
-<!--
-TK notes:
-- "What bit me" section: swap in your own war stories, keep or cut the ones I seeded from our earlier sessions.
-- Paths assume a default C:\Program Files\Autodesk\AutoCAD 2027 install.
--->
 
 Every Civil 3D API tutorial I found starts the same way: install Visual Studio, pick the class library template, add references through a dialog. That's fine if you live in Visual Studio. I don't. I already write my LISP, SQL and web pages in VS Code, and I wanted one editor for all of it. So here's how I build Civil 3D plugins with nothing but VS Code and the free .NET SDK.
 
@@ -192,8 +186,6 @@ To check what the autoloader actually sees, run `APPAUTOLOADER` and choose **Rel
 I keep the bundle for "this works, I use it daily" builds and stick with `NETLOAD` while I'm iterating, so I always know which copy is loaded.
 
 ## What bit me
-
-TK: add your own here. A few from my notes:
 
 - **Building from the wrong folder.** My first `dotnet build` came back with "Specify a project or solution file." Nothing was broken: PowerShell was still sitting in my home folder. `cd` into the folder with the `.csproj` and build from there.
 - **The bundle that never loaded.** My autoload bundle sat in my AppData folder, and `HELLOCIVIL` came back "Unknown command." `APPAUTOLOADER` → Reload listed every bundle in Program Files and not a single one from AppData. Same bundle, copied to `C:\Program Files\Autodesk\ApplicationPlugins\`: loaded on the first restart.
