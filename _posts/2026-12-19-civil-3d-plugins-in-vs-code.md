@@ -9,7 +9,6 @@ tags: [civil-3d, autocad, csharp, dotnet, vs-code, automation]
 
 <!--
 TK notes:
-- Screenshots: a breakpoint hit while attached (optional: VS Code with the project open).
 - "What bit me" section: swap in your own war stories, keep or cut the ones I seeded from our earlier sessions.
 - Paths assume a default C:\Program Files\Autodesk\AutoCAD 2027 install.
 -->
@@ -153,7 +152,7 @@ This is the step that makes VS Code feel like a real IDE. Create `.vscode\launch
 Then:
 
 1. Start Civil 3D.
-2. In VS Code, press **F5** and pick `acad.exe` from the list.
+2. In VS Code, open **Run and Debug** (Ctrl+Shift+D), pick **Attach to Civil 3D** from the dropdown, and click the green ▶. Type `acad` in the process list and pick it. I skip F5 here on purpose: with C# Dev Kit installed, F5 tried to *launch* my project instead of attaching to anything.
 3. Set a breakpoint in `HelloCivil()`.
 4. `NETLOAD` the Debug build and run the command. Civil 3D pauses at your breakpoint, and you can step through and hover over variables.
 
@@ -161,7 +160,9 @@ If the breakpoint shows hollow, the DLL that's loaded isn't the one you just bui
 
 Autodesk has a [write-up and sample repo](https://aps.autodesk.com/blog/debugging-autocad-and-civil-3d-plugins-cursor-modern-developer-workflow) for the same attach workflow in Cursor, which is a fork of VS Code, if you want a second take.
 
-TK screenshot: breakpoint hit.
+![VS Code paused on a breakpoint inside HELLOCIVIL, attached to Civil 3D: the highlighted line, the Locals panel with ed, civ and count, and the debug console showing HelloCivil.dll loaded with symbols](/assets/posts/civil-3d-plugins-in-vs-code/breakpoint-hit.png)
+
+The line to look for in the debug console is `Loaded '...HelloCivil.dll'. Symbols loaded.` If it says the module was built without symbols, the `.pdb` isn't next to the DLL and your breakpoints won't hit.
 
 ## Load it automatically (optional)
 
