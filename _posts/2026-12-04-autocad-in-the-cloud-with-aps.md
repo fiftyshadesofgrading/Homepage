@@ -157,6 +157,7 @@ The homelab version is a proof of concept. Inside a firm, the tech is the same b
 
 - **Whose app is it?** Register the APS app in a company-owned developer hub, not a personal one, so it survives people changing jobs.
 - **Where do the files go?** Design Automation processes drawings on Autodesk's cloud. Most firms already store project files in Autodesk's cloud, but a client contract or IT policy may still have something to say about it. Ask first.
+- **The orchestrator is the easy part to swap.** n8n's license allows self-hosting for internal business use, so it's fine if IT will run it. Power Automate or an Azure Function can make the same API calls. The Design Automation side doesn't change.
 - **Secrets.** Client secrets belong in a secrets manager or the workflow tool's credential store, with someone responsible for rotating them.
 - **Least privilege.** Ask only for the scopes each job needs. Reading files from the firm's Forma/ACC hub uses 3-legged auth and needs an admin to approve the app as a custom integration.
 - **Cost.** Check your plan before scaling up. Design Automation usage is metered on paid plans.
