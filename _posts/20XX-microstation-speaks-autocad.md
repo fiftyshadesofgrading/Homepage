@@ -38,6 +38,24 @@ Things a MicroStation regular will notice:
 
 TK: screenshot or GIF of `DWG CIRCLE` and `\C` side by side.
 
+## The round-trip gotchas Bentley documents itself
+
+Bentley's AutoCAD-to-MicroStation help page is written for AutoCAD users learning MicroStation, but read it backwards and it's a list of what breaks when DGN and DWG trade places:
+
+| Thing | DGN side | What happens in DWG |
+|---|---|---|
+| Line weight | Pixels | Needs the Line Weight Scale on Save As DWG/DXF Options, or weights shift |
+| Line codes 1–7 | Scaled to the screen, not drawing units | Needs a Line Code Scale on export to become real linetypes |
+| Levels | Named *and* numbered | Name only in DWG workmode |
+| Viewport freeze | Not a thing | Only available in DWG workmode |
+| Models | Unlimited design, drawing and sheet models | One model space plus layouts |
+| System variables in fields | No DGN equivalent | Values are gone if a DWG gets saved as DGN |
+| Units | Working Units in Design File Settings | On open, Design Center Units is the reliable choice |
+| New file | DWG seed makes a DWG, DGN seed makes a DGN | Save As ignores the seed and copies the source file |
+| Fit View vs. Zoom Extents | Fits visible geometry only | Includes layers that are off, so the two disagree |
+
+TK: which of these I've actually been bitten by, with a war story or two (no names).
+
 ## Why MicroStation can do this at all
 
 TK: the 2008 deal. RealDWG went to Bentley, the DGN Toolkit went to Autodesk, and both agreed to support each other's APIs. File-format peace, sales-floor war.
