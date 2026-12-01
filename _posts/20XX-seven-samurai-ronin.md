@@ -9,13 +9,16 @@ tags: [teamwork, bim, vdc, project-delivery, movie-night]
 
 <!-- TK notes:
 - Series: "Movie night", tech + teamwork through a film. Siblings: Boondock Saints (TRUTH), Waking Life (LUCID)
-- Talk about themes and scenes in my own words. No quoted dialogue, no stills or posters (copyright). A drawn diagram or my own photo is fine
+- Talk about themes and scenes in my own words. The one subtitle line below is the only quote; no other dialogue, no stills or posters (copyright). A drawn diagram or my own photo is fine
+- The line comes from the training scene: the leader drilling the villagers. It ties the open and the "Training the villagers" section together
 - The hook: recruiting the team is half the film. Each samurai is picked for a skill, and the plan only works because of how they fit together
 - No employer, client or agency names. War stories stay anonymous
 - Possible graphic: seven roles on a project as seven "samurai" (surveyor, civil designer, BIM/VDC, drafter, PM, field/contractor, the data person)
 -->
 
-TK intro: why this movie, and why it's secretly about project teams.
+> War is never fought alone.
+
+TK intro: why this movie, and why it's secretly about project teams. The line lands while the villagers are being trained, not during a sword fight, and that's the point.
 
 ## Recruiting the seven
 
