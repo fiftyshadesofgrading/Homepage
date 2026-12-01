@@ -11,7 +11,6 @@ tags: [civil-3d, autocad, csharp, dotnet, vs-code, automation]
 TK notes:
 - Screenshots: a breakpoint hit while attached (optional: VS Code with the project open).
 - "What bit me" section: swap in your own war stories, keep or cut the ones I seeded from our earlier sessions.
-- Confirm the PackageContents.xml Platform value on 2027 before this goes live.
 - Paths assume a default C:\Program Files\Autodesk\AutoCAD 2027 install.
 -->
 
@@ -166,22 +165,28 @@ TK screenshot: breakpoint hit.
 
 ## Load it automatically (optional)
 
-`NETLOAD` every session gets old. An autoloader bundle tells Civil 3D to load the DLL at startup. Make a folder called `HelloCivil.bundle` in `%APPDATA%\Autodesk\ApplicationPlugins\`, put your DLL in a `Contents` subfolder, and add `PackageContents.xml`:
+`NETLOAD` every session gets old. An autoloader bundle tells Civil 3D to load the DLL at startup. Make a folder called `HelloCivil.bundle` in `C:\Program Files\Autodesk\ApplicationPlugins\`, put your DLL in a `Contents` subfolder, and add `PackageContents.xml`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <ApplicationPackage SchemaVersion="1.0" ProductType="Application"
-    Name="HelloCivil" AppVersion="1.0.0">
+    Name="HelloCivil" AppVersion="1.0.0"
+    ProductCode="{NEW-GUID-HERE}" UpgradeCode="{ANOTHER-NEW-GUID}">
   <CompanyDetails Name="Me" />
   <Components>
-    <RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R26.0" SeriesMax="R26.0" />
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" SeriesMax="R26.0" />
     <ComponentEntry AppName="HelloCivil" ModuleName="./Contents/HelloCivil.dll"
         LoadOnAutoCADStartup="True" />
   </Components>
 </ApplicationPackage>
 ```
 
-`R26.0` is the 2027 release number. TK confirm the Platform value on 2027.
+- **`R26.0`** is the 2027 release number.
+- **`Platform="AutoCAD*"`** covers AutoCAD and every toolset built on it, Civil 3D included.
+- **The GUIDs** are how the autoloader tells bundles apart. `[guid]::NewGuid()` in PowerShell makes one.
+- **Program Files needs admin** to write to. That's deliberate: it's the one location Autodesk treats as trusted. Older guides (and my first attempt) put bundles in `%APPDATA%\Autodesk\ApplicationPlugins\`. On my 2027 install, Civil 3D never even looked there.
+
+To check what the autoloader actually sees, run `APPAUTOLOADER` and choose **Reload**. It prints every bundle it scans with `Ok`, `Incompatible` or `failed`. If yours isn't in the list at all, Civil 3D isn't looking in that folder.
 
 I keep the bundle for "this works, I use it daily" builds and stick with `NETLOAD` while I'm iterating, so I always know which copy is loaded.
 
@@ -190,6 +195,7 @@ I keep the bundle for "this works, I use it daily" builds and stick with `NETLOA
 TK: add your own here. A few from my notes:
 
 - **Building from the wrong folder.** My first `dotnet build` came back with "Specify a project or solution file." Nothing was broken: PowerShell was still sitting in my home folder. `cd` into the folder with the `.csproj` and build from there.
+- **The bundle that never loaded.** My autoload bundle sat in my AppData folder, and `HELLOCIVIL` came back "Unknown command." `APPAUTOLOADER` → Reload listed every bundle in Program Files and not a single one from AppData. Same bundle, copied to `C:\Program Files\Autodesk\ApplicationPlugins\`: loaded on the first restart.
 - **The DLL is locked until Civil 3D closes.** .NET can't unload a loaded assembly, so a rebuild fails with a file-in-use error while Civil 3D is open. Close Civil 3D, build, reopen. Every time.
 - **Testing the wrong build.** I chased a "fix that doesn't work" for longer than I'd like to admit, and the fix was fine. Civil 3D had loaded an older DLL. Now every plugin I write has a version command. The .NET SDK already stamps the git commit into the assembly's informational version when you build inside a git repo, so the command is short (add `using System.Reflection;` at the top of the file):
 
