@@ -189,6 +189,7 @@ I keep the bundle for "this works, I use it daily" builds and stick with `NETLOA
 
 TK: add your own here. A few from my notes:
 
+- **Building from the wrong folder.** My first `dotnet build` came back with "Specify a project or solution file." Nothing was broken: PowerShell was still sitting in my home folder. `cd` into the folder with the `.csproj` and build from there.
 - **The DLL is locked until Civil 3D closes.** .NET can't unload a loaded assembly, so a rebuild fails with a file-in-use error while Civil 3D is open. Close Civil 3D, build, reopen. Every time.
 - **Testing the wrong build.** I chased a "fix that doesn't work" for longer than I'd like to admit, and the fix was fine. Civil 3D had loaded an older DLL. Now every plugin I write has a version command. The .NET SDK already stamps the git commit into the assembly's informational version when you build inside a git repo, so the command is short (add `using System.Reflection;` at the top of the file):
 
