@@ -7,12 +7,6 @@ kicker: "Civil 3D Property Set Definitions"
 tags: [civil-3d, data, property-sets, project-explorer]
 ---
 
-<!--
-TK notes:
-- Screenshot: Project Explorer with the property set columns showing.
-- Decide how much of your own SDT story to tell (keep it anonymous: no employer names).
--->
-
 A Civil 3D structure knows its rim elevation, its sump depth and which pipes connect to it. It has no idea who owns it, what year it went in, or what the owner's asset ID is going to be. Somebody always asks for that stuff, usually at the end of the project, usually in a spreadsheet. Property sets are where it belongs instead: right on the object, in the model, where it can't drift away from the geometry.
 
 ## Where did Property Set Definitions come from?
@@ -70,9 +64,11 @@ Getting data into the model is the easy part. Getting it back out, reviewed and 
 
 **Project Explorer (one drawing).** Run `ProjectExplorer` or find it on the Add-ins tab. Since 2023.2, Project Explorer reads property sets on alignments, profiles, corridors and more. You can filter by property name or value, edit values in place, and send them out in reports, AutoCAD tables or Excel. The trick is **Object Sets**: save a selection once and you can export it again after every design change without rebuilding the report.
 
-TK screenshot: Project Explorer with property set columns.
+![Project Explorer on a storm network: the Structures tab listing 51 structures, and the Network Part Property Sets pane below showing Structure Data for the selected structure with Asset_ID, Material, Owner and Year_Install](/assets/posts/property-sets-and-explorer/project-explorer.png)
 
-**Standardized Data Tool (many drawings).** A real project isn't one drawing. The Standardized Data Tool for Civil 3D pulls property set data from many drawings into one Excel file, and it can push your edits from that Excel file back into the drawings. It's free for licensed Civil 3D users and installs through Autodesk Access. This is the one for "send the asset spreadsheet to the client, let them fill in the blanks, and push their answers back in the model." TK: your SDT story, if you want to tell it.
+Pick a structure in the list and its property sets show up in the pane underneath, values and all. That's where you edit them, too, without hunting for the object in the drawing.
+
+**Standardized Data Tool (many drawings).** A real project isn't one drawing. The Standardized Data Tool for Civil 3D pulls property set data from many drawings into one Excel file, and it can push your edits from that Excel file back into the drawings. It's free for licensed Civil 3D users and installs through Autodesk Access. This is the one for "send the asset spreadsheet to the client, let them fill in the blanks, and push their answers back in the model." One caveat: its last update listed on Autodesk's version history is from April 2024, so check that it supports your Civil 3D version before you build a workflow around it.
 
 **Code and Dynamo.** If you're scripting, the .NET API for property data lives in `AecPropDataMgd.dll` in the `ACA` folder of the install. It's a sixth reference on top of the five from [my VS Code setup post](/blog/2026/12/19/civil-3d-plugins-in-vs-code/). Dynamo for Civil 3D can read and write property sets too, which is often the faster route for a one-off mapping job.
 
