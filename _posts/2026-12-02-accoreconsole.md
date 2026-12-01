@@ -7,13 +7,13 @@ kicker: "AutoCAD nuts and bolts"
 tags: [autocad, automation, scripts, batch]
 ---
 
-Every AutoCAD install, Civil 3D included, ships a second copy of AutoCAD that flies under the radar. It has no ribbon, no graphics window and no dialogs, and it opens in a fraction of the time. It's called `accoreconsole.exe`, and it's the easiest batch tool you already own.
+Every Autodesk AutoCAD install (Civil 3D and verticals included) ships a second copy of AutoCAD that flies under the radar. It has no ribbon, no graphics window and no dialogs, and it opens in a fraction of the time. It's called `accoreconsole.exe`, and it's the easiest batch tool you already own.
 
 ## What it is
 
 Look in the AutoCAD install folder (for example `C:\Program Files\Autodesk\AutoCAD 2027\`) and you'll find `accoreconsole.exe` next to `acad.exe`. It's the same core drawing engine without the user interface: it opens a drawing, runs a script against it, saves, and quits.
 
-It's also a close cousin of what Autodesk runs in the cloud for Design Automation. My next post does this same trick on Autodesk's servers instead of locally on my laptop.
+It's also a close cousin of what Autodesk runs in the cloud for Design Automation. My next post does this same trick on Autodesk's servers instead of locally on my hardware.
 
 ## Run one drawing
 
@@ -39,7 +39,7 @@ If you're working with Civil 3D drawings, run the console from the Civil 3D inst
 
 ## Run a folder
 
-This is where it earns its keep. A PowerShell loop over every drawing in a folder, with a log:
+This is where using a headless version of AutoCAD really shines. A PowerShell loop over every drawing in a folder, with a log:
 
 ```powershell
 $acc = "C:\Program Files\Autodesk\AutoCAD 2027\accoreconsole.exe"
@@ -53,7 +53,7 @@ Get-ChildItem "C:\jobs\sheets" -Filter *.dwg | ForEach-Object {
 }
 ```
 
-Work on a copy of the folder the first time. A script runs exactly what you wrote, on every drawing, with nobody watching.
+Work on a copy of the folder the first time as you test out this workflow and dial it in. A script runs exactly what you wrote, on every drawing, with nobody watching.
 
 ## What it won't do
 
