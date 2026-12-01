@@ -2,7 +2,7 @@
 
 ## Blog voice
 - Write posts in the author's first person: "I", "my". Not "we", "us" or "our".
-- Keep posts anonymous: no personal names, home location, IP addresses, account or bucket names, client IDs, or employer references.
+- Keep posts anonymous: no personal names, home location, IP addresses, account or bucket names, client IDs, or employer references. No company, client or agency names at all, past or present; software vendors and their tools (Autodesk, Civil 3D, etc.) are fine.
 - Brand tone is playful; the subject is civil/CAD technology (Civil 3D at the core).
 
 ## Posts
