@@ -10,7 +10,7 @@ tags: [microstation, openroads, autocad, civil-3d, dwg, dgn, interoperability]
 <!-- TK notes:
 - Audience: experienced MicroStation/OpenRoads users who keep getting DWG deliverables. Not a beginner intro, not a "which is better" post. Skip explaining key-ins, levels, workspaces, etc.
 - Hook: the Bentley help page for the DWG prefix ("enter DWG, then the AutoCAD command", e.g. DWG CIRCLE). Link it. Confirm which version first documented it.
-- Verify before writing: which AutoCAD commands are supported, how options/prompts behave, whether it needs a DWG file open or works in a DGN too, and anything that's missing.
+- Sources: Bentley help "Supported AutoCAD Commands" (GUID-E68D82D1...), "Using a Command Prefix", Bentley wiki TechNotes on PGP files and the DGN prefix fix. Still to test: which aliases fail, and anything version-specific.
 - History: July 8, 2008 joint announcement: RealDWG one way, the DGN Toolkit the other, plus reciprocal API support. The Open Design Alliance angle.
 - Civil seams: Civil 3D objects in OpenRoads via the Autodesk object enabler (locked AEC objects, copyable to DGN); LandXML both ways; IFC; iTwin connectors reading DWG/RVT
 - No company/client/agency names beyond the software vendors. Keep it nerdy, not partisan.
@@ -23,7 +23,20 @@ TK: my reaction, and why it isn't as strange as it sounds.
 
 ## How the DWG prefix works
 
-TK: the syntax, which commands are supported, how prompts and options behave, any setup needed. Screenshot.
+There are three ways in:
+
+- **`DWG` + the command:** `DWG CIRCLE`, `DWG MOVE`, `DWG CLAYER <name>`.
+- **The command prefix:** a backslash by default, so `\CIRCLE`. It's set by `MS_DWG_COMMANDPREFIX`, and the help even suggests a space as a handy prefix. Don't pick anything that collides with a real key-in (`AC` would grab `ACTIVE ANGLE`).
+- **Prefix + PGP alias:** `\C` reads your `acad.pgp` (set by `MS_DWG_PGPFILE`). This has been around since V8.1.
+
+Things a MicroStation regular will notice:
+
+- These are *similar*, not identical. Each `DWG` command maps to a native tool (`DWG CIRCLE` → `PLACE CIRCLE ICON`, `DWG CLAYER` → `ACTIVE LEVEL`).
+- Options don't show in the key-in window. They live in Tool Settings like always.
+- The backslash prefix only works in DWG files by default. To use it in a DGN, add `dwgsettings.ma` to `MS_DGNAPPS`.
+- Not every AutoCAD alias works. TK: test a handful and list the misses.
+
+TK: screenshot or GIF of `DWG CIRCLE` and `\C` side by side.
 
 ## Why MicroStation can do this at all
 
