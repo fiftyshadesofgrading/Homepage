@@ -20,13 +20,13 @@ That's **Design Automation**, part of Autodesk Platform Services (APS, the artis
 - **A database for the results.** I used my established Postgres database here, but a CSV would do for a first test.
 - **A little AutoLISP.** Design Automation runs AutoCAD's core engine (no UI), so your script is how you tell it what to do.
 
-## 1. Make an app and get credentials
+## Make an app and get credentials
 
 In the APS developer portal, create a developer hub, then an **application** inside it. The app gives you a **Client ID** and a **Client Secret**. Treat the secret like a password: don't paste it into scripts or commit it to a repo, and don't hit *Regenerate* unless you mean to (the old one stops working immediately).
 
 For a server talking to APS on its own behalf (no user signing in), you use the **client credentials** flow, also called 2-legged auth.
 
-## 2. Set up the token in n8n
+## Set up the token in n8n
 
 Create an **OAuth2 API** credential in n8n:
 
@@ -38,7 +38,7 @@ Create an **OAuth2 API** credential in n8n:
 
 `code:all` is the one people miss. Without it you can get a token, but you can't register anything with Design Automation.
 
-## 3. The moving parts
+## The moving parts
 
 Design Automation has its own vocabulary, and it clicks once you map it to things you know:
 
@@ -50,7 +50,7 @@ Design Automation has its own vocabulary, and it clicks once you map it to thing
 | **WorkItem** | One run of an Activity against one drawing. |
 | **OSS bucket** | Autodesk's file storage. Drawings go in, results come out, via signed URLs. |
 
-## 4. The Workflow in Two Steps: set up once, run many times
+## The Workflow in Two Steps: set up once, run many times
 
 **Setup** (run once): list the engines and pick the newest, create a bucket, upload the LISP to it, and register the Activity with an alias like `prod`.
 
@@ -124,7 +124,7 @@ The Activity tells the engine to open the input drawing in `accoreconsole` and r
 }
 ```
 
-## 5. The five keyboard-pounding moments
+## The five keyboard-pounding moments
 
 1. **The token request failed** until the credential was switched to *Header* authentication.
 2. **A 404 on upload** turned out to be an unencoded `/` in the object key. URL-encode object names.
@@ -134,7 +134,7 @@ The Activity tells the engine to open the input drawing in `accoreconsole` and r
 
 When the job fails, the WorkItem's `reportUrl` is your friend: it's the AutoCAD command-line log from the cloud session, and it usually names the exact line that broke.
 
-## 6. What it's good for
+## What it's good for
 
 Once layers are rows, comparing two CAD templates is one SQL query:
 
