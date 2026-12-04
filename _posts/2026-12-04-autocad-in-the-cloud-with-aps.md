@@ -11,7 +11,7 @@ I do my best focused work in a hotel lobby café or an airport. There's somethin
 
 Overcaffeinated _(perhaps)_ the thing that still feels like magic: you drop a `.dwg` into a web form, and a minute later every layer property in that drawing (name, color, linetype, lineweight, on, frozen, locked, plot) is sitting in a database table you own. Nobody opened AutoCAD. No seat was used. The drawing was opened by a copy of AutoCAD running on Autodesk's servers.
 
-That's **Design Automation**, part of Autodesk Platform Services (APS, the platform formerly known as Forge). This post walks through getting it running from a homelab, the five things that tripped me up, and what changes when you try the same thing inside of your organization.
+That's **Design Automation**, part of Autodesk Platform Services (APS, the artist formerly known as Forge). This post walks through getting it running from a homelab, the five things that tripped me up, and what changes when you try the same thing inside of your organization.
 
 ## What you need
 
@@ -129,7 +129,7 @@ The Activity tells the engine to open the input drawing in `accoreconsole` and r
 1. **The token request failed** until the credential was switched to *Header* authentication.
 2. **A 404 on upload** turned out to be an unencoded `/` in the object key. URL-encode object names.
 3. **A LISP function that works on the desktop didn't exist in the cloud.** The engine has no UI, so anything that leans on it is missing. So I read the drawing's dictionaries directly instead (for layouts, the `ACAD_LAYOUT` dictionary).
-4. **The "JSON" came back as a file.** The storage service returns results as a download, so the HTTP node passed along the previous step's output instead. Setting the node's response format to JSON fixed it.
+4. **The "JSON" came back as a file.** The storage service returns results as a download, so the HTTP node passed along the previous step's output instead. Setting the n8n node's response format to JSON fixed it.
 5. **Postgres permission denied.** The schema belonged to the account n8n writes with, and the read-only account used for browsing can't grant itself access. Run grants as the owner.
 
 When the job fails, the WorkItem's `reportUrl` is your friend: it's the AutoCAD command-line log from the cloud session, and it usually names the exact line that broke.
