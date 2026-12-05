@@ -7,7 +7,7 @@ kicker: "Label styles"
 tags: [civil-3d, labels, expressions, surfaces]
 ---
 
-Every grading plan eventually needs to answer the question "how deep is the cut here?" Civil 3D can answer it everywhere on the site, live, but its out-of-the-box answer looks like `-2.35`, which can easily get lost in the plans. To make the earthwork readable at a glance, I want cut in one color and fill in another, like **C 2.35** in red and **F 1.10** in green.
+Every grading plan eventually needs to answer the question "how deep is the cut here?" Civil 3D can answer it everywhere on the site, live, but its out-of-the-box answer is nothing more than an spot elevation label like `-2.35`, which can easily get lost in the plans. To make the earthwork readable at a glance I want cut in one color and fill in another, like **C 2.35** in red and **F 1.10** in green. Coupled with a surface analysis style, the earthwork plan can really pop! (aka, communicate engineering design intent in a compelling manner). 
 
 Expressions get you there without a single line of code.
 
@@ -47,7 +47,7 @@ FillHeight  IF({Surface Elevation}>0, 0.08/12, 0.0004/12)
 
 `Depth` drops the sign. The two height expressions return a real text height when they apply and a microscopic one when they don't, so only one of the two components is ever visible. Set *Format result as* to **Double**.
 
-**Why not zero?** Civil 3D won't take a text height of zero. Its smallest allowed height is 0.0004" (plotted), so that's the "off" value: `0.0004/12` in a feet drawing. Type a zero into the height and you get this:
+**Why not zero?** Civil 3D won't take a text height of zero. Its smallest allowed height is 0.0004" (plotted), so that's the "off" value: `0.0004/12` in a feet drawing. I believe that the error message is suppressed when applying 0 as a text height from an expression. Type a zero into the height and you get this:
 
 ![Civil 3D validation error: Text Height value 0.0000" out of range, enter a value greater than or equal to 0.0004" and less than or equal to 393.7008"](/assets/posts/cut-fill-labels-with-expressions/text-height-validation.png)
 
