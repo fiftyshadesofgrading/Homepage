@@ -2,8 +2,8 @@
 published: true
 date: 2026-12-08
 title: "Property Sets: when even more data is required"
-description: "Setting up and assigning Property Set Definitions as well as using Project Explorer to export data."
-kicker: "Civil 3D Property Set Definitions"
+description: "Civil 3D objects know their geometry, not who owns them. Property sets put asset data on the object, and Project Explorer gets it back out."
+kicker: "Civil 3D data"
 tags: [civil-3d, data, property-sets, project-explorer]
 ---
 
@@ -21,7 +21,7 @@ Some vocabulary first:
 - A **property set** is that template attached to an actual object, holding that object's values.
 - **Manual properties** are typed in by a person, and the value is saved with the object.
 - **Automatic properties** come from the object itself, like a 3D solid's volume.
-- **Formula properties** calculate a value from other properties.
+- **Formula properties** calculate a value from other properties. One catch: they're written in VBScript and reach into Civil 3D objects through the COM API, which is tied to a specific Civil 3D version. A formula that works this year may need editing after an upgrade, so keep formulas simple and write down what they do.
 
 ## How they're used in Civil 3D
 
@@ -44,19 +44,17 @@ For fields people tend to type five different ways ("RCP", "R.C.P.", "Reinforced
 
 Build your definitions once and save them in your template, the same as your styles. To move them between open drawings, copy and paste them in the Style Manager tree.
 
-**Attach it.** Select the objects, open the Properties palette, go to the **Extended Data** tab and click **Add Property Sets**. If the button is greyed out, either no definition applies to what you selected or it's already attached. To skip the clicking, set `AECPSDAUTOATTACH` to on and Civil 3D attaches matching definitions automatically.
+**Attach it.** Select the objects, open the Properties palette, go to the **Extended Data** tab and click **Add Property Sets**. If the button is greyed out, either no definition applies to what you selected or it's already attached. To skip the clicking, set `AECPSDAUTOATTACH` to on. Civil 3D then attaches matching definitions to new objects as they're created, and to existing objects whenever you create or change a definition. It's saved per drawing and off in the stock templates, so turn it on in yours.
 
-It works on a whole selection too. I selected all 30 structures in the drawing and attached Structure Data to every one of them in a single click.
-
-**Label with it.** Since the 2017 enhancements, the label composer has a property data option, so a pipe label can show "Owner: City" straight from the property set. The data and the annotation can't disagree, because they're the same data.
-
-**Send it downstream.** Property set data travels with your objects when you export to IFC or Navisworks. That's the difference between a coordination model and a coordination model the owner can actually use.
-
-**One gotcha with formulas.** Formula properties are written in VBScript and reach into Civil 3D objects through the COM API. That API is tied to a specific Civil 3D version, so a formula that works this year may need editing after an upgrade. Keep formulas simple and write down what they do.
+It works on a whole selection too. I selected all 51 structures in the drawing and attached Structure Data to every one of them in a single click.
 
 ![Properties palette, Extended Data tab on a structure: the Structure Data property set with Asset_ID 123-4567-10101, Material Precast Concrete, Owner Aquaman, Year_Install 2017](/assets/posts/property-sets-and-explorer/extended-data.png)
 
 Yes, the owner is Aquaman. It's a storm structure. He has jurisdiction.
+
+**Label with it.** The Text Component Editor in the label composer has a Property Sets tab, so a pipe label can show "Owner: City" straight from the property set. The data and the annotation can't disagree, because they're the same data.
+
+**Send it downstream.** Property set data travels with your objects when you export to IFC or Navisworks. That's the difference between a coordination model and a coordination model the owner can actually use.
 
 ## What can you do with Property Set Data
 
@@ -70,7 +68,7 @@ Pick a structure in the list and its property sets show up in the pane underneat
 
 **Standardized Data Tool (many drawings).** A real project isn't one drawing. The Standardized Data Tool for Civil 3D pulls property set data from many drawings into one Excel file, and it can push your edits from that Excel file back into the drawings. It's free for licensed Civil 3D users and installs through Autodesk Access. This is the one for "send the asset spreadsheet to the client, let them fill in the blanks, and push their answers back in the model." One caveat: its last update listed on Autodesk's version history is from April 2024, so check that it supports your Civil 3D version before you build a workflow around it.
 
-**Code and Dynamo.** If you're scripting, the .NET API for property data lives in `AecPropDataMgd.dll` in the `ACA` folder of the install. It's a sixth reference on top of the five from [my VS Code setup post](/blog/2026/12/19/civil-3d-plugins-in-vs-code/). Dynamo for Civil 3D can read and write property sets too, which is often the faster route for a one-off mapping job.
+**Code and Dynamo.** If you're scripting, the .NET API for property data lives in `AecPropDataMgd.dll` in the `ACA` folder of the install. It's a sixth reference on top of the usual five Civil 3D assemblies. Dynamo for Civil 3D can read and write property sets too, which is often the faster route for a one-off mapping job.
 
 ## Closing thoughts on data in the model
 
