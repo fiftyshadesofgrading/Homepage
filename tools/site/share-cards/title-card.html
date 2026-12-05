@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Default share card for any post without its own card or `image:`. tools/site/share-cards/make-cards.py calls fill(). -->
+
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,7 +12,6 @@
   .brand, .text { position: relative; }
   .brand { position: relative; right: auto; top: auto; }
   .body { flex: 1; display: flex; align-items: center; }
-  /* A soft paper wash behind the words, like the homepage hero, so the title stays readable */
   .text {
     width: fit-content; max-width: 1000px; padding: 22px 30px 26px; margin-left: -30px; border-radius: 6px;
     background: color-mix(in srgb, var(--paper) 86%, transparent);
@@ -34,7 +33,6 @@
 <script src="card.js"></script>
 <script src="contours.js"></script>
 <script>
-  // Called by auto.py: draw this post's terrain, set the text, shrink the title until it fits in 4 lines.
   window.fill = (title, kicker, slug) => {
     const svg = document.getElementById('contours');
     svg.textContent = '';

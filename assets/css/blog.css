@@ -1,4 +1,3 @@
-/* Fifty Shades of Grading: blog styles. Same paper, ink and pink as the homepage. */
 :root {
   color-scheme: light;
   --paper: #f3f4f2;
@@ -25,7 +24,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .wrap { max-width: 44rem; margin-inline: auto; padding-inline: 24px; }
 .wide { max-width: 1040px; margin-inline: auto; padding-inline: 24px; }
 
-/* ---- header ---- */
 .masthead { border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 92%, transparent); }
 .masthead-in { max-width: 1180px; margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .home { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 1.125rem/1 var(--display); letter-spacing: -0.02em; white-space: nowrap; }
@@ -41,7 +39,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 @media (max-width: 560px) { .home .words { display: none; } .masthead nav { gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { .summit { transition: none; } }
 
-/* ---- type ---- */
 h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.015em; }
 h1 { font-weight: 800; font-size: clamp(2.1rem, 5.5vw, 3.25rem); margin: .25em 0 .3em; letter-spacing: -0.03em; }
 h2 { font-weight: 500; font-size: 1.6rem; margin: 2em 0 .5em; }
@@ -56,7 +53,6 @@ h3 { font-weight: 500; font-size: 1.25rem; margin: 1.6em 0 .4em; }
 .tag:hover span { color: inherit; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
 
-/* ---- post body: markdown posts get the reading column automatically ---- */
 .post-body > :not(.wide):not(.wrap) { max-width: 44rem; margin-inline: auto; padding-inline: 24px; }
 .post-body > ul, .post-body > ol { padding-left: calc(24px + 1.3em); }
 .post-body > table { width: calc(min(100%, 44rem) - 48px); padding: 0; }
@@ -83,7 +79,6 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .post-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--rule); font-weight: 600; }
 .post-nav a { text-decoration: none; }
 
-/* ---- blog index ---- */
 .list-head { padding-top: 32px; }
 .post-list { list-style: none; padding-top: 0; padding-bottom: 0; margin-top: 16px; margin-bottom: 0; }
 .post-list li { padding: 24px 0; border-top: 1px solid var(--rule); }
@@ -94,11 +89,9 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .tag-group ul { padding-left: 1.1em; }
 .tag-group time { font-size: .85rem; color: var(--ink-faint); margin-left: 6px; }
 
-/* ---- footer ---- */
 .foot { max-width: 1180px; margin: 72px auto 0; padding: 32px 24px 48px; color: var(--ink-soft); font-size: .8125rem; border-top: 1px solid var(--rule); }
 .foot p { margin: 0 0 6px; max-width: 60rem; }
 
-/* ================= Waffle House map figure ================= */
 .viz {
   --land: #e3e5e1; --land-line: var(--paper); --dot-ring: rgba(31,35,38,.55); --nodata: #b9bdb9;
   margin: 28px auto; background: var(--card); border: 1px solid var(--rule); border-radius: 16px;
@@ -149,7 +142,6 @@ details.tableview summary { cursor: pointer; font-size: .86rem; color: var(--ink
 .tbl th { color: var(--ink-faint); font-weight: 600; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
 .note { font-size: .85rem; color: var(--ink-faint); }
 
-/* ================= Wild Turkey map + trend ================= */
 .dot.zero { fill: var(--nodata); stroke: none; opacity: .75; }
 .decade-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0 10px; }
 .decade-bar .unit-toggle { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
@@ -174,7 +166,6 @@ details.tableview summary { cursor: pointer; font-size: .86rem; color: var(--ink
 .cta { display: inline-block; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 16px; text-decoration: none; margin: 4px 0; }
 .cta:hover { background: var(--tape); border-color: var(--tape); color: var(--tape-ink); }
 
-/* ================= Data density post figures ================= */
 #cs-storage .bar-label { font: 500 13px var(--body); fill: var(--ink); }
 #cs-storage .bar-value { font: 600 12px var(--body); fill: var(--ink-soft); font-variant-numeric: tabular-nums; }
 #cs-storage .bar-row { cursor: default; outline: none; }

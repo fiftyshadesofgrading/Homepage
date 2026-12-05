@@ -5,13 +5,11 @@ url: https://fiftyshadesofgrading.com
 author: Fifty Shades of Grading
 lang: en
 
-# Posts live under /blog/2026/11/17/post-name/
 permalink: /blog/:year/:month/:day/:title/
 
 markdown: kramdown
 highlighter: rouge
 
-# Every post uses the post layout unless it says otherwise (so the CMS doesn't need a layout field)
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
@@ -23,7 +21,6 @@ plugins:
 feed:
   path: blog/feed.xml
 
-# The homepage (index.html) has no front matter, so Jekyll copies it as-is.
 exclude:
   - README.md
   - CONTRIBUTING.md

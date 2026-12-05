@@ -1,19 +1,3 @@
-"""Make sure every published post has a share image (og:image) before the site builds.
-
-- A post with `image:` in its front matter keeps it (warns if that file is missing).
-- A post with its own card, tools/posts/<slug>/share-card.html, gets that rendered.
-- Every other published post gets a title card from tools/site/share-cards/title-card.html
-  (text over a contour plan from tools/site/share-cards/contours.js, seeded by the slug so it is stable).
-- Output: assets/og/<slug>.png, built in CI and not committed; _layouts/default.html points there.
-  _data/og.yml gets a short hash per card, added to the image URL (?v=) so LinkedIn and
-  friends re-fetch a card when it changes instead of reusing their cached copy.
-- Drafts (`published: false`) and future-dated posts are skipped.
-- Problems are reported as a warning note, never a failed build. A post whose card can't be
-  rendered gets a copy of the site card (/og-image.png), so it always has an image.
-
-Usage: python3 tools/site/share-cards/make-cards.py   (needs: pip install playwright pyyaml; uses the installed Chrome)
-Runs in .github/workflows/pages.yml; run it locally only to preview cards.
-"""
 import datetime as dt
 import hashlib
 import pathlib
@@ -69,7 +53,7 @@ if todo:
             for slug, title, kicker in todo:
                 try:
                     own = ROOT / "tools" / "posts" / slug / "share-card.html"
-                    if own.is_file():  # hand-made card for this post
+                    if own.is_file():
                         page.goto(own.as_uri())
                         page.wait_for_load_state("networkidle")
                         title_page = None
@@ -84,17 +68,17 @@ if todo:
                             errors.append(f"{slug}: title is long; card text may be cramped")
                     page.evaluate("document.fonts.ready")
                     page.locator(".card").screenshot(path=str(OUT / f"{slug}.png"))
-                except Exception as e:  # noqa: BLE001
+                except Exception as e:
                     errors.append(f"{slug}: card failed ({e}); using the site card")
                     title_page = None
             browser.close()
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         errors.append(f"browser failed ({e}); using the site card for all title cards")
-    for slug, *_ in todo:  # anything not rendered gets the site card
+    for slug, *_ in todo:
         if not (OUT / f"{slug}.png").is_file():
             shutil.copyfile(ROOT / "og-image.png", OUT / f"{slug}.png")
 
-if todo:  # version each card by its content
+if todo:
     DATA = ROOT / "_data"
     DATA.mkdir(exist_ok=True)
     versions = {slug: hashlib.sha1((OUT / f"{slug}.png").read_bytes()).hexdigest()[:10] for slug, *_ in todo}

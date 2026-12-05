@@ -1,11 +1,3 @@
-// build-turkey.mjs: turn the CSVs from queries.sql into what the post needs.
-//   1. assets/posts/wild-turkey-comeback/turkey-map-data.js  (state outlines + projected routes, for the map)
-//   2. assets/posts/wild-turkey-comeback/turkey.db           (SQLite, for Datasette Lite)
-//
-// Usage, from the repo root, with the CSVs in tools/posts/wild-turkey-comeback/out/:
-//   npm i --no-save us-atlas topojson-client d3-geo
-//   node tools/posts/wild-turkey-comeback/build-turkey.mjs tools/posts/wild-turkey-comeback/out
-// Needs Node 22+ (node:sqlite is built in).
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -31,7 +23,6 @@ const readCsv = (f) => {
 };
 const num = (v) => (v === '' ? null : +v);
 
-// ---------- 1. map data ----------
 const topo = JSON.parse(fs.readFileSync(new URL(import.meta.resolve('us-atlas/states-albers-10m.json'))));
 const keep = { ...topo.objects.states, geometries: topo.objects.states.geometries.filter((g) => !['02', '15'].includes(String(g.id))) };
 const gp = geoPath(null);
@@ -39,7 +30,7 @@ const lower48 = feature(topo, keep);
 const land = gp(lower48), borders = gp(mesh(topo, keep, (a, b) => a !== b));
 const [[x0, y0], [x1, y1]] = gp.bounds(lower48);
 const viewBox = [x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16].map(Math.round);
-const proj = geoAlbersUsa().scale(1300).translate([487.5, 305]);   // the projection us-atlas used
+const proj = geoAlbersUsa().scale(1300).translate([487.5, 305]);
 
 const DECADES = [1960, 1970, 1980, 1990, 2000, 2010, 2020];
 const routes = new Map();
@@ -64,7 +55,6 @@ fs.writeFileSync(path.join(OUT, 'turkey-map-data.js'),
   }) + ';\n');
 console.log(`map: ${routes.size} routes, ${yearly.length} years, ${states.length} states`);
 
-// ---------- 2. SQLite for Datasette Lite ----------
 const dbPath = path.join(OUT, 'turkey.db');
 fs.rmSync(dbPath, { force: true });
 const db = new DatabaseSync(dbPath);
@@ -75,7 +65,7 @@ db.exec(`
   CREATE TABLE state_change (state TEXT PRIMARY KEY, pct_1970s REAL, pct_recent REAL, routes_recent INTEGER);
 `);
 const insR = db.prepare('INSERT INTO routes VALUES (?,?,?,?,?,?,?)');
-const ids = new Map();   // route code -> small integer id (keeps the file small)
+const ids = new Map();
 const insT = db.prepare('INSERT INTO turkey_runs VALUES (?,?,?)');
 db.exec('BEGIN');
 for (const r of readCsv('turkey_runs.csv')) {

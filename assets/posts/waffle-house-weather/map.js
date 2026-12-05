@@ -1,5 +1,3 @@
-/* Live weather at every Waffle House.  No dependencies.
-   Locations: map-data.js (projected x/y + lat/lon).  Weather: temps.json, refreshed from Open-Meteo by a scheduled GitHub Action. */
 (() => {
   const SCRIPT_SRC = document.currentScript ? document.currentScript.src : location.href;
   const M = window.WH_MAP;
@@ -7,7 +5,6 @@
   const NS = 'http://www.w3.org/2000/svg';
   const $ = (id) => document.getElementById(id);
 
-  // ---- colour: diverging blue <-> red around 50 F, equal steps per arm ----
   const LO = 10, MID = 50, HI = 90;
   const STOPS = [[10,'#104281'],[20,'#2a78d6'],[30,'#6da7ec'],[40,'#b7d3f6'],[50,'#e2e0dc'],[60,'#f3c5b5'],[70,'#ec835a'],[80,'#d03b3b'],[90,'#8f1f24']]
     .map(([t, h]) => [t, [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))]);
@@ -22,12 +19,10 @@
   }
   $('ramp').style.background = 'linear-gradient(90deg,' + STOPS.map(([t, c]) => `rgb(${c}) ${((t - LO) / (HI - LO)) * 100}%`).join(',') + ')';
 
-  // ---- units ----
   let unit = 'F';
   const toU = (f) => (unit === 'F' ? f : (f - 32) * 5 / 9);
   const fmt = (f) => (f == null ? '—' : Math.round(toU(f)) + '°' + unit);
 
-  // ---- draw ----
   const svg = $('map');
   svg.setAttribute('viewBox', M.viewBox.join(' '));
   const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
@@ -35,10 +30,9 @@
   mk('path', { d: M.borders, class: 'borders' }, svg);
   const gDots = mk('g', {}, svg);
   const S = M.stores;
-  const temp = new Array(S.length).fill(null);       // degrees F
+  const temp = new Array(S.length).fill(null);
   const dots = S.map((s) => mk('circle', { cx: s[F.x], cy: s[F.y], r: 3.1, class: 'dot', fill: 'var(--nodata)' }, gDots));
 
-  // ---- weather: temps.json is written every 3 hours by a GitHub Action (tools/posts/waffle-house-weather/fetch-temps.mjs) ----
   const TEMPS_URL = new URL('temps.json', SCRIPT_SRC).href;
 
   async function load() {
@@ -62,7 +56,6 @@
     }
   }
 
-  // ---- render temps, stats, table ----
   function render() {
     dots.forEach((d, i) => d.setAttribute('fill', temp[i] == null ? 'var(--nodata)' : colour(temp[i])));
     const have = S.map((_, i) => i).filter((i) => temp[i] != null);
@@ -85,14 +78,12 @@
   function drawTicks() { $('ticks').innerHTML = [10, 30, 50, 70, 90].map((f) => `<span>${f === 10 ? '≤' : f === 90 ? '≥' : ''}${Math.round(toU(f))}°</span>`).join(''); }
   drawTicks();
 
-  // ---- unit toggle ----
   document.querySelectorAll('.unit-toggle button').forEach((b) => b.addEventListener('click', () => {
     unit = b.dataset.u;
     document.querySelectorAll('.unit-toggle button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     render(); showPicked(); if (hover != null) showTip(hover);
   }));
 
-  // ---- hover / tap: nearest dot ----
   const tip = $('tip'), box = svg.parentElement;
   let hover = null, picked = null;
   function nearest(evt) {

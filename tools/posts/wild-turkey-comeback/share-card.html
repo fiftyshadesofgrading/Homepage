@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Share card (og:image) for this post. tools/site/share-cards/make-cards.py finds it at tools/posts/<slug>/share-card.html and renders it in CI. -->
+
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,7 +30,6 @@
 <script src="../../../assets/posts/wild-turkey-comeback/turkey-map-data.js"></script>
 <script src="../../site/share-cards/card.js"></script>
 <script>
-  // Same binning and colours as assets/posts/wild-turkey-comeback/turkey.js
   const T = window.TURKEY, NS = 'http://www.w3.org/2000/svg';
   const BINS = [[1, '#f6b6d1'], [3, '#ec6fa6'], [6, '#c8216f'], [Infinity, '#7d0f45']];
   const label = (d) => (d === 2020 ? '2020–25' : d + 's');

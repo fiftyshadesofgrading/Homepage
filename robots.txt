@@ -1,7 +1,3 @@
-# robots.txt: allow normal search engines, block AI crawlers.
-# Note: robots.txt is voluntary. Reputable crawlers honor it; bad actors don't.
-
-# --- AI training crawlers (scrape content to train models) ---
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: anthropic-ai
@@ -16,8 +12,6 @@ User-agent: Diffbot
 User-agent: Omgilibot
 Disallow: /
 
-# --- AI search / on-demand fetchers (quote/cite your pages in AI answers) ---
-# Remove this block if you WANT the blog cited in ChatGPT/Claude/Perplexity answers.
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: Claude-SearchBot
@@ -26,7 +20,6 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 Disallow: /
 
-# --- Everyone else (Googlebot, Bingbot, etc.) ---
 User-agent: *
 Allow: /
 

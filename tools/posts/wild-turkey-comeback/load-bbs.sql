@@ -1,18 +1,8 @@
--- load-bbs.sql: load the USGS North American Breeding Bird Survey into PostGIS.
--- Source: 2026 Release, North American Breeding Bird Survey Dataset (1966-2025),
---         https://doi.org/10.5066/P144YU3S  (public domain)
---
--- Run it from the folder that holds Routes.csv, us-states.geojson and the unzipped States\ folder:
---   psql -h <host> -U <user> -d <database> -f load-bbs.sql
--- It creates (or rebuilds) one schema, bbs, and touches nothing else.
--- The user needs CREATE on the database. Loads ~7.5 million rows; give it a few minutes.
-
 \set ON_ERROR_STOP on
 CREATE EXTENSION IF NOT EXISTS postgis;
 DROP SCHEMA IF EXISTS bbs CASCADE;
 CREATE SCHEMA bbs;
 
--- 1. Routes: one row per survey route, with the start point as a geometry
 CREATE TABLE bbs.routes (
   country_num int, state_num text, route text, route_name text, active int,
   latitude double precision, longitude double precision,
@@ -24,7 +14,6 @@ ALTER TABLE bbs.routes ADD COLUMN geom geometry(Point, 4326);
 UPDATE bbs.routes SET geom = ST_SetSRID(ST_MakePoint(longitude, latitude), 4326);
 CREATE INDEX ON bbs.routes USING gist (geom);
 
--- 2. Counts: one row per route, year and species (only species that were seen)
 CREATE TABLE bbs.counts (
   route_data_id bigint, country_num int, state_num text, route text, rpid int, year int, aou int,
   count10 int, count20 int, count30 int, count40 int, count50 int, stop_total int, species_total int
@@ -95,7 +84,6 @@ ALTER TABLE bbs.counts ADD COLUMN route_id text GENERATED ALWAYS AS (country_num
 CREATE INDEX ON bbs.counts (aou);
 CREATE INDEX ON bbs.counts (route_id, year);
 
--- 3. US state outlines (from us-atlas), loaded from a one-line GeoJSON file
 CREATE TEMP TABLE states_doc (doc jsonb);
 \copy states_doc FROM 'us-states.geojson'
 CREATE TABLE bbs.us_states AS
@@ -105,19 +93,15 @@ SELECT f->'properties'->>'fips' AS fips,
 FROM states_doc, jsonb_array_elements(doc->'features') AS f;
 CREATE INDEX ON bbs.us_states USING gist (geom);
 
--- 4. The spatial join: which state is each route in? (point-in-polygon)
 ALTER TABLE bbs.routes ADD COLUMN state_name text;
 UPDATE bbs.routes r SET state_name = s.name FROM bbs.us_states s WHERE ST_Intersects(r.geom, s.geom);
--- A few routes start right on the coast, just outside the simplified outline: take the nearest state (KNN with <->)
 UPDATE bbs.routes r SET state_name = (SELECT s.name FROM bbs.us_states s ORDER BY s.geom <-> r.geom LIMIT 1)
 WHERE r.country_num = 840 AND r.state_name IS NULL;
 
--- 5. Survey effort: every standard run (RPID 101) of a route in a year, turkeys or not
 CREATE TABLE bbs.runs AS
 SELECT DISTINCT route_id, year FROM bbs.counts WHERE rpid = 101;
 CREATE INDEX ON bbs.runs (route_id, year);
 
--- 6. Wild Turkey is AOU 3100 (see SpeciesList.csv). Zero-fill: a run with no turkey row saw 0 turkeys.
 CREATE TABLE bbs.turkey_runs AS
 SELECT ru.route_id, ru.year, COALESCE(c.species_total, 0) AS turkeys
 FROM bbs.runs ru

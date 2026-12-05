@@ -1,4 +1,3 @@
-// Figures for the data density post. Data comes from density-data.js (window.CSDENSITY).
 (function () {
   const D = window.CSDENSITY;
   const NS = 'http://www.w3.org/2000/svg';
@@ -12,7 +11,6 @@
   const fmtBytes = (b) => b >= 1e9 ? (b / 1073741824).toFixed(2) + ' GB' : b >= 10485760 ? Math.round(b / 1048576).toLocaleString() + ' MB' : b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024).toLocaleString() + ' KB';
   const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 
-  // Tooltip helper: shows a dark tip above a point inside a positioned box.
   function tipper(box, tip) {
     return {
       show(evt, html) {
@@ -26,7 +24,6 @@
     };
   }
 
-  // ---------- Figure 1: where the bytes went ----------
   (function storage() {
     const svg = document.getElementById('cs-storage');
     if (!svg) return;
@@ -56,7 +53,6 @@
     });
   })();
 
-  // ---------- Figure 2: round 41, tracks vs events ----------
   (function round() {
     const svg = document.getElementById('cs-round');
     if (!svg) return;
@@ -90,7 +86,6 @@
       document.getElementById('cs-len').textContent = Math.round(len / fullLen * 100) + '%';
     }
 
-    // Events: kills (x at the victim) and the bomb.
     D.kills.forEach((k) => {
       const c = TEAM[k.kteam], s = 7;
       const g = el('g', { tabindex: 0, class: 'evt' }, gEvents);

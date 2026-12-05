@@ -1,10 +1,7 @@
-/* Fifty-contour grading plan for share cards: the same terrain generator as the homepage hero
-   (index.html), without the animation and pop-ups. contours(svg, seed) draws into an <svg>
-   with viewBox 0 0 1200 760. Keep in step with index.html if the hero changes. */
 function contours(svg, seed) {
   var NS = 'http://www.w3.org/2000/svg';
   var W = 1200, H = 760, STEP = 5, N = 50;
-  var rand = (function (a) {               // mulberry32
+  var rand = (function (a) {
     return function () {
       a = (a + 0x6D2B79F5) | 0;
       var t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -14,7 +11,6 @@ function contours(svg, seed) {
   })(seed);
   function between(a, b) { return a + rand() * (b - a); }
 
-  // ---- Seeded gradient (Perlin) noise ----
   var perm = new Uint8Array(512), p = [], i, j, t;
   for (i = 0; i < 256; i++) p[i] = i;
   for (i = 255; i > 0; i--) { j = Math.floor(rand() * (i + 1)); t = p[i]; p[i] = p[j]; p[j] = t; }
@@ -43,7 +39,6 @@ function contours(svg, seed) {
     return s;
   }
 
-  // ---- Terrain: an elongated hill, warped and roughed up, maybe a second knoll ----
   function hill(cx, cy, ang, ax, ay) {
     var ca = Math.cos(ang), sa = Math.sin(ang);
     return function (x, y) {
@@ -63,14 +58,13 @@ function contours(svg, seed) {
     var wx = x + warp * fbm(x * ns + o1, y * ns + 4.7);
     var wy = y + warp * fbm(x * ns + o2, y * ns + 17.9);
     var z = main(wx, wy);
-    if (knoll) {                                  // smooth max of the two hills, so a saddle forms
+    if (knoll) {
       var k = knoll.f(wx, wy) - knoll.drop, m = Math.max(z, k), K = 25;
       z = m + K * Math.log(Math.exp((z - m) / K) + Math.exp((k - m) / K));
     }
     return z + rough * fbm(x * ns * 1.7 + o3, y * ns * 1.7 + 90) + sx * x + sy * y;
   }
 
-  // ---- Sample the surface on a grid ----
   var GX = Math.ceil(W / STEP) + 1, GY = Math.ceil(H / STEP) + 1;
   var g = new Float32Array(GX * GY), zmin = Infinity, zmax = -Infinity;
   for (var r = 0; r < GY; r++) for (var c = 0; c < GX; c++) {
@@ -79,11 +73,10 @@ function contours(svg, seed) {
     if (v < zmin) zmin = v;
     if (v > zmax) zmax = v;
   }
-  var dz = (zmax - zmin) / N;                       // exactly 50 contours, one per shade
-  var topEl = Math.round(between(120, 420));        // elevation label of the highest contour
+  var dz = (zmax - zmin) / N;
+  var topEl = Math.round(between(120, 420));
   function levelZ(k) { return zmin + (k + 0.5) * dz; }
 
-  // ---- Marching squares: one level -> chains of points ----
   function trace(L) {
     var pts = new Map(), nbr = new Map(), HOFF = GX * GY;
     function pt(id, x1, y1, v1, x2, y2, v2) {
@@ -104,7 +97,7 @@ function contours(svg, seed) {
       var R = b1 !== b2 ? pt(HOFF + r * GX + c + 1, x + S, y, v1, x + S, y + S, v2) : -1;
       var B = b3 !== b2 ? pt((r + 1) * GX + c, x, y + S, v3, x + S, y + S, v2) : -1;
       var Lf = b0 !== b3 ? pt(HOFF + r * GX + c, x, y, v0, x, y + S, v3) : -1;
-      if (idx === 5 || idx === 10) {                 // saddle: settle it with the cell center
+      if (idx === 5 || idx === 10) {
         var hi = (v0 + v1 + v2 + v3) / 4 > L;
         if ((idx === 10) === hi) { link(T, R); link(Lf, B); }
         else { link(T, Lf); link(R, B); }
@@ -126,12 +119,11 @@ function contours(svg, seed) {
       var closed = ids.length > 2 && nbr.get(cur).indexOf(s) >= 0;
       chains.push({ pts: ids.map(function (id) { return pts.get(id); }), closed: closed });
     }
-    nbr.forEach(function (n, id) { if (n.length === 1 && !seen.has(id)) walk(id); });   // open chains first
-    nbr.forEach(function (n, id) { if (!seen.has(id)) walk(id); });                     // then loops
+    nbr.forEach(function (n, id) { if (n.length === 1 && !seen.has(id)) walk(id); });
+    nbr.forEach(function (n, id) { if (!seen.has(id)) walk(id); });
     return chains;
   }
 
-  // One Chaikin pass to take the grid edge off
   function smooth(P, closed) {
     if (P.length < 3) return P;
     var out = closed ? [] : [P[0]], n = P.length, last = closed ? n : n - 1;
@@ -144,11 +136,10 @@ function contours(svg, seed) {
     return out;
   }
 
-  // ---- Draw: k = 0 is the lowest (lightest), k = 49 the highest (darkest) ----
   var levels = [];
   for (var k = 0; k < N; k++) {
     var el = topEl - (N - 1 - k);
-    var light = 86 - (k / (N - 1)) * 74;            // 50 shades: 86% down to 12% lightness
+    var light = 86 - (k / (N - 1)) * 74;
     levels[k] = [];
     trace(levelZ(k)).forEach(function (ch) {
       if (ch.pts.length < 2) return;
@@ -157,7 +148,7 @@ function contours(svg, seed) {
       var path = document.createElementNS(NS, 'path');
       path.setAttribute('d', ch.closed ? d + 'Z' : d);
       path.setAttribute('stroke', 'hsl(0 0% ' + light.toFixed(1) + '%)');
-      path.setAttribute('stroke-width', el % 5 === 0 ? 2.6 : 1.1);   // index contour every 5 ft
+      path.setAttribute('stroke-width', el % 5 === 0 ? 2.6 : 1.1);
       svg.appendChild(path);
       levels[k].push(path);
     });
@@ -165,7 +156,6 @@ function contours(svg, seed) {
 
 }
 
-/* A stable seed from a string (the post slug), so a post's card looks the same every build. */
 function seedFrom(s) {
   var h = 2166136261;
   for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }

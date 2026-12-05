@@ -1,5 +1,3 @@
-/* The Wild Turkey comeback: map of Breeding Bird Survey routes by decade, plus a yearly trend line.
-   Data: turkey-map-data.js (built by tools/posts/wild-turkey-comeback/build-turkey.mjs). No dependencies. */
 (() => {
   const T = window.TURKEY;
   const NS = 'http://www.w3.org/2000/svg';
@@ -7,7 +5,6 @@
   const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
   const label = (d) => (d === 2020 ? '2020–25' : d + 's');
 
-  // ---- colour: one hue (the site pink), light -> dark, by turkeys counted per run ----
   const BINS = [
     { max: 1, fill: '#f6b6d1', text: 'under 1' },
     { max: 3, fill: '#ec6fa6', text: '1–3' },
@@ -19,16 +16,15 @@
     '<span class="nd"><i></i> surveyed, no turkeys</span>' +
     BINS.map((b) => `<span class="nd"><i style="background:${b.fill}"></i> ${b.text}</span>`).join('');
 
-  // ---- map ----
   const svg = $('tmap');
   svg.setAttribute('viewBox', T.viewBox.join(' '));
   mk('path', { d: T.land, class: 'land' }, svg);
   mk('path', { d: T.borders, class: 'borders' }, svg);
   const gZero = mk('g', {}, svg), gHit = mk('g', {}, svg);
-  const R = T.routes;  // [x, y, name, state, perDecade[]]
+  const R = T.routes;
   const dots = R.map((r) => mk('circle', { cx: r[0], cy: r[1] }, null));
 
-  let di = T.decades.length - 1;   // start on the most recent decade
+  let di = T.decades.length - 1;
   function drawMap() {
     gZero.textContent = ''; gHit.textContent = '';
     let run = 0, hit = 0, sum = 0;
@@ -50,7 +46,6 @@
     drawBand();
   }
 
-  // ---- decade buttons + play ----
   $('decades').innerHTML = T.decades.map((d) => `<button type="button" aria-pressed="false">${label(d)}</button>`).join('');
   document.querySelectorAll('#decades button').forEach((b, i) => b.addEventListener('click', () => { stop(); di = i; drawMap(); }));
   let timer = null;
@@ -63,7 +58,6 @@
     timer = setInterval(() => { if (di >= T.decades.length - 1) return stop(); di++; drawMap(); }, 1100);
   });
 
-  // ---- hover / tap ----
   const tip = $('ttip');
   let picked = null;
   function nearest(evt) {
@@ -92,7 +86,6 @@
       T.decades.map((d, k) => `${label(d)} ${r[4][k] == null ? '–' : r[4][k]}`).join(' · ') + ' <span class="note">(turkeys per survey)</span>';
   });
 
-  // ---- trend line: share of US routes with a turkey, by year ----
   const L = $('tline'), W = 640, H = 220, m = { l: 40, r: 14, t: 12, b: 26 };
   L.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const Y = T.yearly, y0 = Y[0][0], y1 = Y[Y.length - 1][0];
@@ -127,7 +120,6 @@
   });
   L.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); cdot.setAttribute('visibility', 'hidden'); ltip.hidden = true; });
 
-  // ---- state table ----
   const rows = T.states.filter((s) => s[2] != null && s[0] !== 'Alaska').sort((a, b) => b[2] - a[2]);
   $('tstates').innerHTML = rows.map((s) => `<tr><td>${s[0]}</td><td>${s[1] == null ? '–' : s[1] + '%'}</td><td>${s[2]}%</td><td>${s[3]}</td></tr>`).join('');
 

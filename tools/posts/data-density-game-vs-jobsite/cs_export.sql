@@ -1,5 +1,3 @@
--- cs_export.sql: Grand Final decider (match 50, de_inferno, C9 22-19 FaZe) for the data density post.
--- Read-only. Writes CSVs next to wherever you run psql from.
 \pset pager off
 \echo 'rounds...'
 \copy (SELECT * FROM v_round_context WHERE match_id = 50 ORDER BY round_num) TO 'gf_rounds.csv' CSV HEADER

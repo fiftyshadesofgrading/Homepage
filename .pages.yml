@@ -1,5 +1,3 @@
-# Pages CMS (app.pagescms.org): a web editor for the blog.
-# Saving a post commits it to this repo, and GitHub Actions republishes the site.
 media:
   input: assets/img
   output: /assets/img

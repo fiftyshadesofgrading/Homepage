@@ -1,10 +1,5 @@
--- queries.sql: the summaries behind the Wild Turkey post. Run after load-bbs.sql:
---   psql -h <host> -U <user> -d <database> -f queries.sql
--- Writes three CSVs into the current folder for build-turkey.mjs.
-
 \set ON_ERROR_STOP on
 
--- Every year: how many US routes were run, and how often turkeys turned up
 CREATE OR REPLACE VIEW bbs.turkey_us_yearly AS
 SELECT t.year,
        count(*)                                         AS routes_run,
@@ -16,7 +11,6 @@ JOIN bbs.routes r USING (route_id)
 WHERE r.country_num = 840
 GROUP BY t.year;
 
--- Every US route, every decade it was run: average turkeys counted per run
 CREATE OR REPLACE VIEW bbs.turkey_route_decade AS
 SELECT r.route_id, r.route_name, r.state_name,
        round(r.latitude::numeric, 4) AS latitude, round(r.longitude::numeric, 4) AS longitude,
@@ -28,7 +22,6 @@ JOIN bbs.routes r USING (route_id)
 WHERE r.country_num = 840
 GROUP BY r.route_id, r.route_name, r.state_name, r.latitude, r.longitude, (t.year / 10) * 10;
 
--- Each state, then and now: share of routes with turkeys in the 1970s vs 2015-2025
 CREATE OR REPLACE VIEW bbs.turkey_state_change AS
 SELECT r.state_name,
        round(100.0 * avg((t.turkeys > 0)::int) FILTER (WHERE t.year BETWEEN 1970 AND 1979), 1) AS pct_1970s,
