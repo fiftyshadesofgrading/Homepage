@@ -1,4 +1,4 @@
-# Notes for AI assistants working on this repo
+# Notes for contributors
 
 ## Blog voice
 - Write posts in the author's first person: "I", "my". Not "we", "us" or "our".

@@ -66,6 +66,19 @@
     transition: stroke .15s;
   }
   #contours path.on { stroke: var(--tape) !important; }
+  #contours .labels text {
+    font: 600 13px/1 var(--body);
+    text-anchor: middle;
+    dominant-baseline: central;
+    letter-spacing: .02em;
+    paint-order: stroke;
+    stroke: var(--paper);
+    stroke-width: 7px;
+    stroke-linejoin: round;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+  #contours .labels text.on { fill: var(--tape); }
   .hero-text {
     position: relative;
     z-index: 1;
@@ -401,7 +414,7 @@
     return s;
   }
 
-  // ---- Terrain: an elongated hill, warped and roughed up, maybe a second knoll ----
+  // ---- Terrain: pick a landform, warp and rough it up, then maybe grade a pad or a road into it ----
   function hill(cx, cy, ang, ax, ay) {
     var ca = Math.cos(ang), sa = Math.sin(ang);
     return function (x, y) {
@@ -410,22 +423,99 @@
       return -Math.sqrt(u * u + v * v);
     };
   }
-  var main = hill(between(700, 900), between(300, 460), between(-0.6, 0.6), between(1.25, 1.9), between(0.75, 1));
-  var knoll = rand() < 0.6
-    ? { f: hill(between(250, 1100), between(80, 700), between(-1.5, 1.5), between(0.8, 1.4), between(0.6, 1)), drop: between(90, 220) }
-    : null;
-  var ns = between(1 / 420, 1 / 300), warp = between(50, 90), rough = between(55, 85);
-  var sx = between(-0.08, 0.08), sy = between(-0.08, 0.08);
+  function smax(a, b, K) {                          // smooth max, so saddles form between hills
+    var m = Math.max(a, b);
+    return m + K * Math.log(Math.exp((a - m) / K) + Math.exp((b - m) / K));
+  }
+  var FORMS = ['hill', 'ridge', 'peaks', 'basin', 'valley'];
+  var q2 = new URLSearchParams(location.search).get('form');
+  var form = FORMS.indexOf(q2) >= 0 ? q2 : FORMS[Math.floor(rand() * FORMS.length)];
+  svg.dataset.form = form;
+  var land;
+  if (form === 'hill') {                            // one elongated hill, maybe a second knoll
+    var h1 = hill(between(650, 900), between(280, 480), between(-0.6, 0.6), between(1.25, 1.9), between(0.75, 1));
+    var kn = rand() < 0.6 ? hill(between(250, 1100), between(80, 700), between(-1.5, 1.5), between(0.8, 1.4), between(0.6, 1)) : null;
+    var knDrop = between(90, 220);
+    land = function (x, y) { var z = h1(x, y); return kn ? smax(z, kn(x, y) - knDrop, 25) : z; };
+  } else if (form === 'ridge') {                    // a long spine with a spur or two hanging off it
+    var sp = hill(between(500, 800), between(280, 480), between(-0.5, 0.5), between(3.2, 5), between(0.65, 0.9));
+    var spurs = [];
+    for (var s = Math.floor(between(1, 3.99)); s > 0; s--)
+      spurs.push([hill(between(150, 1100), between(80, 700), between(-1.6, 1.6), between(1.4, 2.4), between(0.6, 0.9)), between(40, 160)]);
+    land = function (x, y) {
+      var z = sp(x, y);
+      for (var i = 0; i < spurs.length; i++) z = smax(z, spurs[i][0](x, y) - spurs[i][1], 22);
+      return z;
+    };
+  } else if (form === 'peaks') {                    // a little range: three or four summits and the cols between
+    var pk = [];
+    for (var s2 = Math.floor(between(3, 4.99)); s2 > 0; s2--)
+      pk.push([hill(between(150, 1100), between(100, 680), between(-1.6, 1.6), between(0.8, 1.5), between(0.6, 1)), between(0, 170)]);
+    land = function (x, y) {
+      var z = pk[0][0](x, y) - pk[0][1];
+      for (var i = 1; i < pk.length; i++) z = smax(z, pk[i][0](x, y) - pk[i][1], 20);
+      return z;
+    };
+  } else if (form === 'basin') {                    // a bowl: the closed contours are a depression, not a summit
+    var bw = hill(between(450, 850), between(260, 500), between(-0.8, 0.8), between(1.1, 1.8), between(0.7, 1));
+    var rim = hill(between(150, 1100), between(80, 700), 0, 1, 1), rimH = between(160, 300);
+    land = function (x, y) { return smax(-bw(x, y) * 0.8, rim(x, y) + rimH, 30); };
+  } else {                                          // a valley: a winding thalweg, so contours V upstream
+    var va = between(-0.5, 0.5), vca = Math.cos(va), vsa = Math.sin(va);
+    var vcy = between(250, 510), vA = between(40, 120), vf = between(1 / 300, 1 / 150), vph = between(0, 6.283);
+    var fall = between(0.12, 0.3) * (rand() < 0.5 ? -1 : 1), side = between(0.5, 0.9), vw = between(15, 40);
+    land = function (x, y) {
+      var u = (x - 600) * vca + (y - vcy) * vsa, v = -(x - 600) * vsa + (y - vcy) * vca;
+      var c = vA * Math.sin(u * vf + vph), dc = vA * vf * Math.cos(u * vf + vph);
+      var d = (v - c) / Math.sqrt(1 + dc * dc);
+      return u * fall + side * Math.sqrt(d * d + vw * vw);
+    };
+  }
+  // Normalize every landform to about the same relief, so the noise roughens it without drowning it
+  var lmin = Infinity, lmax = -Infinity;
+  for (var ly = 0; ly <= H; ly += 40) for (var lx = 0; lx <= W; lx += 40) {
+    var lz = land(lx, ly); if (lz < lmin) lmin = lz; if (lz > lmax) lmax = lz;
+  }
+  var lscale = between(550, 750) / Math.max(lmax - lmin, 1), raw = land;
+  land = function (x, y) { return raw(x, y) * lscale; };
+  var ns = between(1 / 420, 1 / 300), warp = between(35, 95), rough = between(30, 80);
+  var sx = between(-0.1, 0.1), sy = between(-0.1, 0.1);
   var o1 = between(0, 100), o2 = between(0, 100), o3 = between(0, 100);
-  function elev(x, y) {
+  function natural(x, y) {
     var wx = x + warp * fbm(x * ns + o1, y * ns + 4.7);
     var wy = y + warp * fbm(x * ns + o2, y * ns + 17.9);
-    var z = main(wx, wy);
-    if (knoll) {                                  // smooth max of the two hills, so a saddle forms
-      var k = knoll.f(wx, wy) - knoll.drop, m = Math.max(z, k), K = 25;
-      z = m + K * Math.log(Math.exp((z - m) / K) + Math.exp((k - m) / K));
+    return land(wx, wy) + rough * fbm(x * ns * 1.7 + o3, y * ns * 1.7 + 90) + sx * x + sy * y;
+  }
+
+  // The grading: hold a target elevation inside the footprint, then tie back to existing ground
+  // on cut/fill slopes. Each point's elevation can't stray more than S * (distance outside) from it.
+  function tie(z, target, d, S) { var lim = S * Math.max(d, 0); return target + Math.max(-lim, Math.min(lim, z - target)); }
+  var pad = null, road = null;
+  if (rand() < 0.55) {                              // a building pad: a rounded rectangle, dead flat
+    pad = { x: between(380, 1000), y: between(220, 560), a: between(-0.6, 0.6), hw: between(70, 150), hh: between(45, 100), S: between(1.1, 2.2) };
+    pad.z = natural(pad.x, pad.y);
+  }
+  if (rand() < 0.45) {                              // a road on a constant grade, clean across the sheet
+    var ra = between(-0.7, 0.7), ry = between(150, 610);
+    road = { x0: -100, y0: ry - 700 * Math.tan(ra), x1: 1300, y1: ry + 700 * Math.tan(ra), hw: between(14, 22), S: between(1.2, 2) };
+    road.z0 = natural(road.x0 + 100, road.y0 + 100 * Math.tan(ra));
+    road.z1 = natural(road.x1 - 100, road.y1 - 100 * Math.tan(ra));
+  }
+  function elev(x, y) {
+    var z = natural(x, y);
+    if (road) {
+      var ex = road.x1 - road.x0, ey = road.y1 - road.y0, L2 = ex * ex + ey * ey;
+      var t = Math.max(0, Math.min(1, ((x - road.x0) * ex + (y - road.y0) * ey) / L2));
+      var dd = Math.hypot(x - road.x0 - t * ex, y - road.y0 - t * ey) - road.hw;
+      z = tie(z, road.z0 + (road.z1 - road.z0) * t, dd, road.S);
     }
-    return z + rough * fbm(x * ns * 1.7 + o3, y * ns * 1.7 + 90) + sx * x + sy * y;
+    if (pad) {
+      var ca = Math.cos(pad.a), sa = Math.sin(pad.a), dx = x - pad.x, dy = y - pad.y, R = 18;
+      var qx = Math.abs(dx * ca + dy * sa) - pad.hw + R, qy = Math.abs(-dx * sa + dy * ca) - pad.hh + R;
+      var sd = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - R;
+      z = tie(z, pad.z, sd, pad.S);
+    }
+    return z;
   }
 
   // ---- Sample the surface on a grid ----
@@ -438,7 +528,11 @@
     if (v > zmax) zmax = v;
   }
   var dz = (zmax - zmin) / N;                       // exactly 50 contours, one per shade
-  var topEl = Math.round(between(120, 420));        // elevation label of the highest contour
+  // Contour interval: 2 on 10 or 5 on 25, so every fifth line is an index contour
+  var CI = rand() < 0.5 ? 2 : 5, IDX = 5 * CI;
+  var topEl = CI * Math.round(between(49 * CI + 60, 49 * CI + 420) / CI);   // elevation of the highest contour
+  function elevOf(k) { return topEl - (N - 1 - k) * CI; }
+  function isIndex(k) { return elevOf(k) % IDX === 0; }
   function levelZ(k) { return zmin + (k + 0.5) * dz; }
 
   // ---- Marching squares: one level -> chains of points ----
@@ -503,19 +597,20 @@
   }
 
   // ---- Draw: k = 0 is the lowest (lightest), k = 49 the highest (darkest) ----
-  var levels = [];
+  var levels = [], shade = [], idxLines = [];
   for (var k = 0; k < N; k++) {
-    var el = topEl - (N - 1 - k);
-    var light = 86 - (k / (N - 1)) * 74;            // 50 shades: 86% down to 12% lightness
+    var light = 74 - (k / (N - 1)) * 62;            // 50 shades: 74% down to 12% lightness
+    shade[k] = light;
     levels[k] = [];
     trace(levelZ(k)).forEach(function (ch) {
       if (ch.pts.length < 2) return;
       var P = smooth(ch.pts, ch.closed), d = '';
+      if (isIndex(k)) idxLines.push({ k: k, P: P, closed: ch.closed });
       for (var i = 0; i < P.length; i++) d += (i ? 'L' : 'M') + P[i][0].toFixed(1) + ' ' + P[i][1].toFixed(1);
       var path = document.createElementNS(NS, 'path');
       path.setAttribute('d', ch.closed ? d + 'Z' : d);
       path.setAttribute('stroke', 'hsl(0 0% ' + light.toFixed(1) + '%)');
-      path.setAttribute('stroke-width', el % 5 === 0 ? 2.6 : 1.1);   // index contour every 5 ft
+      path.setAttribute('stroke-width', isIndex(k) ? 2.4 : 0.9);
       svg.appendChild(path);
       levels[k].push(path);
     });
@@ -534,6 +629,70 @@
       });
     });
   }
+
+  // ---- Index contour labels: upright, along the line, masked, kept clear of the hero text ----
+  var labelG = document.createElementNS(NS, 'g');
+  labelG.setAttribute('class', 'labels');
+  svg.appendChild(labelG);
+  var labelsAt = [];
+  function placeLabels() {
+    labelG.textContent = '';
+    labelsAt = [];
+    for (var k = 0; k < N; k++) labelsAt[k] = [];
+    var m = svg.getScreenCTM();
+    if (!m) return;
+    var inv = m.inverse(), keepOut = [];
+    document.querySelectorAll('.hero-text .brand, .hero-text .lede').forEach(function (el) {
+      var b = el.getBoundingClientRect();
+      var p0 = new DOMPoint(b.left, b.top).matrixTransform(inv), p1 = new DOMPoint(b.right, b.bottom).matrixTransform(inv);
+      keepOut.push([p0.x - 24, p0.y - 18, p1.x + 24, p1.y + 18]);
+    });
+    var r = svg.getBoundingClientRect();
+    var view = [new DOMPoint(r.left, r.top).matrixTransform(inv), new DOMPoint(r.right, r.bottom).matrixTransform(inv)];
+    var placed = [], SPACING = 360, HALF = 26;
+    function clear(x, y) {
+      if (x < view[0].x + 40 || x > view[1].x - 40 || y < view[0].y + 70 || y > view[1].y - 24) return false;
+      for (var i = 0; i < keepOut.length; i++) { var b = keepOut[i]; if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return false; }
+      for (var j = 0; j < placed.length; j++) if (Math.hypot(placed[j][0] - x, placed[j][1] - y) < 120) return false;
+      return true;
+    }
+    idxLines.forEach(function (line) {
+      var P = line.P, n = P.length, cum = [0];
+      for (var i = 1; i < n; i++) cum[i] = cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+      var total = cum[n - 1];
+      if (total < 2 * HALF + 40) return;
+      function at(s) {                                // point at arc length s
+        var lo = 0, hi = n - 1;
+        while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (cum[mid] < s) lo = mid; else hi = mid; }
+        var t = (s - cum[lo]) / Math.max(cum[hi] - cum[lo], 1e-6);
+        return [P[lo][0] + (P[hi][0] - P[lo][0]) * t, P[lo][1] + (P[hi][1] - P[lo][1]) * t];
+      }
+      for (var s = Math.min(140, total / 2); s < total - HALF; s += 60) {
+        if (s < HALF) continue;
+        var a = at(s - HALF), c = at(s), b = at(s + HALF);
+        var a1 = Math.atan2(c[1] - a[1], c[0] - a[0]), a2 = Math.atan2(b[1] - c[1], b[0] - c[0]);
+        var turn = Math.abs(Math.atan2(Math.sin(a2 - a1), Math.cos(a2 - a1)));
+        if (turn > 0.35 || !clear(c[0], c[1])) continue;   // only on fairly straight, open stretches
+        var ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+        if (ang > 90) ang -= 180; else if (ang < -90) ang += 180;   // keep the text upright
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('transform', 'translate(' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+        t.setAttribute('fill', 'hsl(0 0% ' + Math.min(shade[line.k], 38).toFixed(1) + '%)');
+        t.textContent = elevOf(line.k);
+        labelG.appendChild(t);
+        labelsAt[line.k].push(t);
+        placed.push(c);
+        s += SPACING - 60;
+      }
+    });
+  }
+  placeLabels();
+  if (!reduce) {
+    labelG.style.opacity = 0;
+    setTimeout(function () { labelG.style.transition = 'opacity .6s'; labelG.style.opacity = 1; }, N * 28 + 900);
+  }
+  var relabel;
+  window.addEventListener('resize', function () { clearTimeout(relabel); relabel = setTimeout(placeLabels, 200); });
 
   // ---- The summit: a fresh set of rings each load (click the hero mark to re-roll it) ----
   var LOGO = [[[413,298],[389,352],[345,384],[300,397],[260,401],[220,398],[176,387],[130,360],[100,309],[101,248],[125,188],[170,135],[235,101],[309,113],[365,159],[400,215]],[[377,298],[358,339],[324,363],[289,373],[259,375],[228,374],[195,366],[159,345],[135,306],[136,259],[156,214],[190,175],[240,150],[296,159],[339,192],[366,234]],[[338,298],[326,326],[302,342],[279,349],[258,350],[237,349],[214,344],[189,331],[174,304],[175,272],[188,241],[212,215],[246,200],[283,205],[312,227],[330,255]],[[299,298],[295,314],[283,324],[269,328],[257,329],[245,328],[231,325],[218,317],[212,301],[215,285],[223,270],[235,259],[251,253],[268,256],[282,264],[292,277]]];
@@ -602,10 +761,10 @@
   var lit = -1, timer;
   function show(k, ev) {
     if (k !== lit) {
-      if (lit >= 0) levels[lit].forEach(function (p) { p.classList.remove('on'); });
-      levels[k].forEach(function (p) { p.classList.add('on'); });
+      if (lit >= 0) levels[lit].concat(labelsAt[lit]).forEach(function (p) { p.classList.remove('on'); });
+      levels[k].concat(labelsAt[k]).forEach(function (p) { p.classList.add('on'); });
       lit = k;
-      tip.textContent = 'Elevation ' + (topEl - (N - 1 - k)) + ', shade ' + (k + 1);
+      tip.textContent = 'Elevation ' + elevOf(k) + (isIndex(k) ? ' (index)' : '') + ', shade ' + (k + 1);
     }
     var box = hero.getBoundingClientRect(), x = ev.clientX - box.left, y = ev.clientY - box.top;
     var tx = x > box.width - 240 ? 'calc(-100% - 14px)' : '14px';
@@ -616,7 +775,7 @@
     tip.classList.add('show');
   }
   function hide() {
-    if (lit >= 0) levels[lit].forEach(function (p) { p.classList.remove('on'); });
+    if (lit >= 0) levels[lit].concat(labelsAt[lit]).forEach(function (p) { p.classList.remove('on'); });
     lit = -1;
     tip.classList.remove('show');
   }
