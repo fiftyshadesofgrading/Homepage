@@ -21,7 +21,7 @@ Make a TIN volume surface with existing ground as the base and finished grade as
 | negative | cut (finished grade is below existing) |
 | zero | no change |
 
-A spot elevation label placed on that surface already reports cut/fill depth. The rest is cosmetics, but it's the cosmetics that give the plan clarity.
+A spot elevation label placed on that surface already reports cut/fill depth. The rest is all visualization.
 
 ## Step 2: know what expressions can and can't do
 
