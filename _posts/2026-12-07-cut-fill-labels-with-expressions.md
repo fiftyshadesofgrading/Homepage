@@ -47,12 +47,14 @@ FillHeight  IF({Surface Elevation}>0, 0.08/12, 0.0004/12)
 
 `Depth` drops the sign. The two height expressions return a real text height when they apply and a microscopic one when they don't, so only one of the two components is ever visible. Set *Format result as* to **Double**.
 
-**Why not zero?** Civil 3D won't take a text height of zero. Its smallest allowed height is 0.0004" (plotted), so that's my "off" value: `0.0004/12` in a feet drawing. Type a zero into the height and you get this:
+**Why not zero?** Honestly, zero works too. Have the expression return `0` and the text just disappears, with no complaint; that's what I usually do. But type a zero into the text height box yourself and Civil 3D refuses, because its smallest allowed height is 0.0004" (plotted):
 
 ![Civil 3D validation error: Text Height value 0.0000" out of range, enter a value greater than or equal to 0.0004" and less than or equal to 393.7008"](/assets/posts/cut-fill-labels-with-expressions/text-height-validation.png)
 
 ![Civil 3D Edit Expression dialog with IF({Surface Elevation}>0,0.08/12,0.0004/12) and the result formatted as Double](/assets/posts/cut-fill-labels-with-expressions/fill-height-expression.png)
 *The fill height expression: 0.08" text when the surface is above zero, the minimum 0.0004" when it isn't.*
+
+So I use `0.0004/12` here as the belt-and-braces version: it stays inside the range Civil 3D accepts, so it should keep working even if a future release starts checking expression results too. Swap in `0` if you prefer.
 
 > **Mind the units.** When an expression drives text height, the number is in drawing units (feet), not inches, hence `0.08/12` for 0.08" text in a feet drawing. In a meters drawing, 2.5 mm text is `2.5/1000`. Check it at your plot scale before you roll it into a template.
 
