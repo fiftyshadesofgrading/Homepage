@@ -4,7 +4,7 @@ date: 2026-12-14
 title: "LiDAR to Civil 3D: point clouds that land where they belong"
 description: "Download USGS 3DEP LiDAR in bulk, index it in ReCap Pro, and attach it to Civil 3D in the right place, at the right scale and elevation. Plus why a geolocated cloud goes in at 0,0,0."
 kicker: "Reality capture"
-tags: [civil-3d, point-clouds, recap, coordinate-systems, gis]
+tags: [civil-3d, point-clouds, recap, coordinate-systems, gis, 3DEP]
 ---
 
 Public LiDAR is one of the best free things a civil designer can get. The USGS 3D Elevation Program (3DEP) has flown most of the country, and the classified point clouds are there for anyone to download. Getting them into Civil 3D in the right place, at the right scale and at the right elevation is where people lose an afternoon and their sanity. This is my procedure, start to finish.
