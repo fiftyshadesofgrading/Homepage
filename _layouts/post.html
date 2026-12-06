@@ -27,7 +27,7 @@ layout: default
 (function () {
   var el = document.querySelector('.post-head .views');
   if (!el || location.hostname !== 'fiftyshadesofgrading.com') return;
-  fetch('https://fiftyshadesofgrading.goatcounter.com/counter/' + encodeURIComponent(location.pathname) + '.json')
+  fetch('https://fiftyshadesofgrading.goatcounter.com/counter/' + encodeURIComponent(location.pathname.replace(/\/+$/, '') || '/') + '.json')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d || !d.count) return;
