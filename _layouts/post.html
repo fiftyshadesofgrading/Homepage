@@ -27,10 +27,10 @@ layout: default
 (function () {
   var el = document.querySelector('.post-head .views');
   if (!el || location.hostname !== 'fiftyshadesofgrading.com') return;
-  fetch('https://fiftyshadesofgrading.goatcounter.com/counter/' + encodeURIComponent(location.pathname.replace(/\/+$/, '') || '/') + '.json')
+  fetch('https://fiftyshadesofgrading.goatcounter.com/counter/' + encodeURIComponent(location.pathname.replace(/\/+$/, '') || '/') + '.json?h=' + Math.floor(Date.now() / 3600000))
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
-      if (!d || !d.count) return;
+      if (!d || !parseInt(String(d.count).replace(/\D/g, ''), 10)) return;
       el.querySelector('.views-n').textContent = d.count;
       el.hidden = false;
     })
