@@ -24,8 +24,6 @@ Things to know:
 - **Big clouds have a density slider now.** ReCap Pro 2027 added point density controls to the viewer, so you can trade detail for smoother navigation on something like a full 3DEP tile set.
 - **Access is the project's access.** Whoever can see the folder can see the cloud, with the same permissions as everything else in the project. That's exactly what you want for a project team, and exactly what you don't want for a public link.
 
-TK: screenshot of the 3DEP tile set in the viewer, and whether anything else (a model, a map) can be shown alongside it.
-
 ## Option 2: Potree (the open way)
 
 [Potree](https://github.com/potree/potree) is a free, open-source WebGL point cloud viewer. It's what a lot of public LiDAR portals and survey firms use, and the whole thing is static files: no database, no app server, nothing running on the back end. Same idea as the [Waffle House map](/blog/2026/11/17/waffle-house-weather/).
