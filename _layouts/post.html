@@ -8,6 +8,7 @@ layout: default
     {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
     <p class="meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      <span class="views" hidden><span class="views-n"></span> views</span>
       {% for tag in page.tags %}<a class="tag" href="{{ '/blog/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
     </p>
   </header>
@@ -21,3 +22,18 @@ layout: default
     {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
   </nav>
 </article>
+
+<script>
+(function () {
+  var el = document.querySelector('.post-head .views');
+  if (!el || location.hostname !== 'fiftyshadesofgrading.com') return;
+  fetch('https://fiftyshadesofgrading.goatcounter.com/counter/' + encodeURIComponent(location.pathname) + '.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.count) return;
+      el.querySelector('.views-n').textContent = d.count;
+      el.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>

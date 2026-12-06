@@ -47,6 +47,7 @@ h3 { font-weight: 500; font-size: 1.25rem; margin: 1.6em 0 .4em; }
 .dek { font-size: 1.2rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 .8em; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: .88rem; color: var(--ink-faint); }
 
+.views { font-variant-numeric: tabular-nums; }
 .tag { display: inline-block; font: 600 .78rem/1 var(--body); border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 10px; text-decoration: none; color: var(--ink); }
 .tag:hover { background: var(--tape); border-color: var(--tape); color: var(--tape-ink); }
 .tag span { color: var(--ink-faint); font-weight: 400; }
