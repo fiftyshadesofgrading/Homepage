@@ -1,1 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pump skid point cloud</title>
+  <link rel="stylesheet" href="build/potree/potree.css">
+  <link rel="stylesheet" href="libs/jquery-ui/jquery-ui.min.css">
+  <link rel="stylesheet" href="libs/openlayers3/ol.css">
+  <link rel="stylesheet" href="libs/spectrum/spectrum.css">
+  <link rel="stylesheet" href="libs/jstree/themes/mixed/style.css">
+</head>
+<body>
+  <script src="libs/jquery/jquery-3.1.1.min.js"></script>
+  <script src="libs/spectrum/spectrum.js"></script>
+  <script src="libs/jquery-ui/jquery-ui.min.js"></script>
+  <script src="libs/other/BinaryHeap.js"></script>
+  <script src="libs/tween/tween.min.js"></script>
+  <script src="libs/d3/d3.js"></script>
+  <script src="libs/proj4/proj4.js"></script>
+  <script src="libs/openlayers3/ol.js"></script>
+  <script src="libs/i18next/i18next.js"></script>
+  <script src="libs/jstree/jstree.js"></script>
+  <script src="build/potree/potree.js"></script>
+  <script src="libs/plasio/js/laslaz.js"></script>
 
+  <div class="potree_container" style="position:absolute;inset:0;">
+    <div id="potree_render_area"></div>
+    <div id="potree_sidebar_container"></div>
+  </div>
+
+  <script>
+    const viewer = new Potree.Viewer(document.getElementById("potree_render_area"));
+    viewer.setEDLEnabled(true);
+    viewer.setFOV(60);
+    viewer.setPointBudget(2000000);
+    viewer.setMinNodeSize(13);
+    viewer.setShowBoundingBox(false);
+    viewer.useHQ = true;
+    viewer.setDescription(
+      "Pump skid, about 1.1M points. Measure, clip and cut profiles with the tools in the sidebar." +
+      "<br><small>Data: Sewer treatment plant pump room scan © 2008 Carnahan-Proctor and Cross, Inc., from the <a href='http://www.libe57.org/data.html' target='_blank'>libE57 sample data</a> under its Test Data License. Merged and converted to Potree format.</small>"
+    );
+
+    viewer.loadGUI(() => {
+      viewer.setLanguage("en");
+      $("#menu_tools").next().show();
+    });
+
+    Potree.loadPointCloud("pointclouds/pump/metadata.json", "pump", e => {
+      const pc = e.pointcloud;
+      pc.material.size = 1;
+      pc.material.pointSizeType = Potree.PointSizeType.ADAPTIVE;
+      pc.material.activeAttributeName = "elevation";
+      viewer.scene.addPointCloud(pc);
+
+      viewer.scene.view.position.set(0.195, -7.668, 1.48);
+      viewer.scene.view.lookAt({x: -0.376, y: -2.623, z: -0.952});
+    });
+  </script>
+</body>
+</html>
