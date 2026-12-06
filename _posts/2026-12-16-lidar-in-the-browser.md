@@ -32,13 +32,37 @@ TK: screenshot of the 3DEP tile set in the viewer, and whether anything else (a 
 
 ### Convert
 
-Potree doesn't read LAZ directly. **PotreeConverter** reorganizes the points into an octree, a level-of-detail structure where the browser loads a coarse version first and only fetches finer detail for the part you're zoomed into. That's how a browser can show a cloud far bigger than it could ever load in one go.
+Potree can't draw a LAS or LAZ file as is. **PotreeConverter** reorganizes the points into an octree, a level-of-detail structure where the browser loads a coarse version first and only fetches finer detail for the part you're zoomed into. That's how a browser can show a cloud far bigger than it could ever load in one go.
 
-```bat
-PotreeConverter.exe C:\lidar\site_ground.laz -o C:\lidar\potree\site
+For the demo below I used the pump room scan from the [libE57 sample data](http://www.libe57.org/data.html): five registered scans in one E57. PotreeConverter only reads LAS and LAZ, so the cloud went through CloudCompare first:
+
+1. Open the E57, select all five scans and **Edit → Merge**.
+2. Clean up the stray points (**Tools → Clean → SOR filter**).
+3. Select only the merged cloud and **File → Save** as LAS. With a group selected, CloudCompare only offers its own BIN format.
+
+Then convert it. Brotli compression is worth turning on:
+
+```bash
+PotreeConverter pump.las -o potree/pump --encoding BROTLI
 ```
 
+1.1 million points converted in about two seconds, and the output is 4.8 MB.
+
 Version 2 of the converter writes just three files (the metadata, the hierarchy and one big octree file) instead of the thousands of tiny files older versions made. Much friendlier to copy and upload.
+
+**Building it on Linux.** There's no package for it, so it gets built from source, and a current Ubuntu needed three fixes:
+
+- **Build the release tag, not `master`.** The main branch currently calls `__debugbreak()`, which only exists in Microsoft's compiler. `git checkout 2.1.1` builds cleanly.
+- **CMake 4 refuses the bundled Brotli** because it asks for an ancient CMake minimum. Add `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`.
+- **GCC 15 is stricter about includes.** `-DCMAKE_CXX_FLAGS="-include cstdint"` covers it.
+
+```bash
+git clone https://github.com/potree/PotreeConverter.git && cd PotreeConverter
+git checkout 2.1.1
+mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_CXX_FLAGS="-include cstdint"
+make -j$(nproc)
+```
 
 ### Where that octree came from
 
@@ -58,13 +82,32 @@ Before converting:
 
 ### The page
 
-Potree ships example pages; the simplest route is to copy one and point it at your `metadata.json`:
+The converter only makes the data. The viewer comes from the [Potree 1.8.2 release](https://github.com/potree/potree/releases) zip: copy its `build/` and `libs/` folders next to your point cloud. They aren't committed to the git repo, so cloning it doesn't get you them. Then write one small page and point it at your `metadata.json`:
 
 ```js
-Potree.loadPointCloud("pointclouds/site/metadata.json", "site", e => {
-  viewer.scene.addPointCloud(e.pointcloud);
-  viewer.fitToScreen();
+const viewer = new Potree.Viewer(document.getElementById("potree_render_area"));
+viewer.setEDLEnabled(true);
+viewer.setShowBoundingBox(false);
+viewer.useHQ = true;
+viewer.loadGUI(() => viewer.setLanguage("en"));
+
+Potree.loadPointCloud("pointclouds/pump/metadata.json", "pump", e => {
+  const pc = e.pointcloud;
+  pc.material.pointSizeType = Potree.PointSizeType.ADAPTIVE;
+  pc.material.activeAttributeName = "elevation";
+  viewer.scene.addPointCloud(pc);
+
+  viewer.scene.view.position.set(0.195, -7.668, 1.48);
+  viewer.scene.view.lookAt({x: -0.376, y: -2.623, z: -0.952});
 });
+```
+
+To pick a starting camera, orbit to a view you like, then run `viewer.scene.view.position` and `viewer.scene.view.getPivot()` in the browser console and paste the numbers in.
+
+To test it locally, don't use Python's built-in `python -m http.server`. Potree streams the octree with HTTP range requests (asking for just bytes 0–8513 of a file, say), and that server ignores them. `RangeHTTPServer` handles them:
+
+```bash
+uv run --with rangehttpserver python -m RangeHTTPServer 8000
 ```
 
 What a reader gets for free:
@@ -74,17 +117,25 @@ What a reader gets for free:
 - **Coloring:** by elevation (with a gradient), intensity, return, or classification, with classes you can switch on and off.
 - **Clipping volumes and annotations:** cut out a box, label a spot.
 
-TK: the live page, with elevation coloring on by default and a starting camera over the site.
-
 ### Hosting
 
-This is the real decision. The converted cloud can easily be hundreds of megabytes, and this blog lives on GitHub Pages, which caps any single file at 100 MB and expects a whole site to stay around 1 GB. The point cloud doesn't belong in the site repo.
+I expected this to be the hard decision, and for a small cloud it wasn't. Potree output is just static files, so whether it fits on GitHub Pages comes down to size. Pages caps any single file at 100 MB and expects a whole site to stay around 1 GB. The whole demo is:
 
-The options:
+- **Point cloud:** 4.8 MB
+- **Potree viewer (`build/`):** 23 MB, with the source maps deleted
+- **Libraries (`libs/`):** 11 MB, after removing every folder the page never loads
 
-- **Object storage** (Cloudflare R2, Amazon S3, Azure Blob). Cheap, built for big static files, and it can serve large files in pieces, which is how the viewer streams the octree. Needs a CORS rule so the blog's page is allowed to read from it.
-- **My NAS.** Free and already there, but it means opening something to the internet, and so far I've kept the NAS entirely private. I'm not changing that for a demo.
-- **Both:** the page on the blog, the data in object storage. TK: decide, and note what it costs per month.
+That's under 40 MB and about 390 files, so it lives in the blog repo next to the posts. No bucket, no DNS changes, no CORS rules. Push it with git rather than the GitHub web uploader, which stops at 100 files at a time.
+
+**The catch: it broke on Pages.** The viewer worked perfectly on my machine, then came up empty on the live site with `RangeError: invalid array length` repeating in the console. The Network tab showed every `hierarchy.bin` request coming back **400 Bad Request**. Potree 1.8 sends `content-type: multipart/byteranges` on its range requests. That header has no business on a GET, the local server ignored it, and GitHub's CDN rejects the request outright. Deleting the header fixes it:
+
+```bash
+sed -i -E "s/['\"]content-type['\"]: *['\"]multipart\/byteranges['\"], *//g" build/potree/potree.js
+```
+
+It's in two places in `potree.js`, the hierarchy loader and the node loader, and the command removes both.
+
+**When it doesn't fit:** a cropped 3DEP site or a full building scan can easily run to hundreds of megabytes. Then the data belongs in object storage, with the page staying on the blog. I'd use Cloudflare R2, because it doesn't charge for egress, and every visitor streaming tiles is egress; on S3 or Azure that's a per-GB bill. Either way you'll need a CORS rule so the page can read from the bucket. My NAS is off the table: it stays private, and a demo isn't a reason to change that.
 
 ## Which one when
 
@@ -101,4 +152,8 @@ For project work, I'd use Forma. It's where the project already is, and the perm
 
 ## Try it
 
-TK: link to the live Potree page for the site from the point cloud post.
+Here's the pump skid, starting in elevation coloring. Measure a pipe, cut a profile through the skid, or switch to RGB in the sidebar.
+
+<iframe src="/demo/pump-skid/" width="100%" height="600" style="border:0" loading="lazy" allowfullscreen title="Pump skid point cloud in Potree"></iframe>
+
+[Open the viewer full screen](/demo/pump-skid/). The scan is from the [libE57 sample data](http://www.libe57.org/data.html), used under its Test Data License; the full credit is on the viewer page.
