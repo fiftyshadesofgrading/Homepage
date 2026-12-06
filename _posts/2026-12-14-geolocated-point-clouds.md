@@ -115,7 +115,7 @@ Where it earns its keep is data with no classification: drone photogrammetry, te
 - ReCap can't export LAS or LAZ. If you need LAS downstream, export E57 and convert it with another tool.
 - For repeat jobs, ReCap installs a command-line indexer (`decap.exe`) that does the same import without the interface.
 
-## In Civil 3D: the 0,0,0 thing
+## In Civil 3D: the whole 0,0,0 thing
 
 1. Start a new drawing from your template.
 2. Assign the project coordinate system (*Toolspace → Settings → Edit Drawing Settings*, or `MAPCSASSIGN`).
@@ -153,6 +153,6 @@ Don't trust it until it passes these:
 
 InfraWorks is the opposite of Civil 3D here: it **reprojects** incoming data to the model's coordinate system. So set the model coordinate system *before* adding any data, then add the RCP, RCS or the LAZ files directly from Data Sources. Crop in ReCap first, because full-density clouds over big areas drag InfraWorks down fast, and for terrain over a large area, the 3DEP DEM is usually quicker and lighter than the point cloud. If the cloud floats above or sinks below the terrain, that's a units or vertical datum problem, not a display setting.
 
-## Next time
+## Coming soon...
 
-Putting the cloud on the web with Potree, so anyone can spin it around in a browser. Same idea as the [Waffle House map]({% post_url 2026-11-17-waffle-house-weather %}): a folder of static files and no server.
+Putting the cloud on the web with Potree, so anyone can spin it around in a browser. Same idea as the [Waffle House map]({% post_url 2026-11-17-waffle-house-weather %}): a folder of static files and no server. Check the blog tomorrow!
