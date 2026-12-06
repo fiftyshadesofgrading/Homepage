@@ -31,7 +31,7 @@ Objects in **different** sites ignore each other completely.
 ## Living with sites
 
 - **One site per purpose.** "Pond", "Parking lot", "Lots", "Existing". Linework that should interact goes in the same site; linework that shouldn't goes somewhere else.
-- **Keep alignments out of sites.** Since 2011 alignments can be created siteless, and that should be your default. An alignment in a site cuts parcels in half and splits feature lines, which is almost never what you want.
+- **Keep alignments out of sites.** Since 2011 alignments can be created siteless, and that should be your default. An alignment in a site cuts parcels in half and splits feature lines, which is almost never what you want. TK - what is the alignment & profile elevation interaction with feature lines?
 - **Move things deliberately.** Feature lines and parcels can be moved or copied to another site from their right-click menus. If something's interacting when it shouldn't, moving it to its own site is usually the whole fix.
 - **Beware "Site 1".** Every drawing makes one by default, and everything lands in it unless you choose otherwise. A drawing where everything lives in Site 1 is a drawing where everything is quietly splitting everything else. Rename it to something meaningful and make new sites on purpose.
 
