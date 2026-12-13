@@ -9,6 +9,7 @@ tags: [civil-3d, dynamo, automation, visual programming]
 
 ## Top 10 Things I wish I knew
 
+Dynamo space vs Model space. create the geometry first as points, curves and what not in dynamospace, then use that to create the geometry in the model
 How Does Lacing Work
 The IDE / ENU is now stakes, test
 Start Small, Do not overwhelm the program / code first thing
