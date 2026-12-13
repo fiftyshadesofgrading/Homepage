@@ -8,7 +8,7 @@ tags: [landxml, surfaces, contours, webgl, web-audio, just-for-fun]
 ---
 
 <!-- TK notes:
-- Decide where the demo lives and whether to link it (separate music site vs. a copy under /demo here)
+- Demo lives at https://benetelrae.com (link it freely). Demo menu has a synthetic grading plan plus three trimmed Civil 3D sample surfaces
 - Screen recording or GIF: playhead sweeping the demo site, rings popping on index contours
 - Screenshots: Spectrum, Survey and Mono styles on the same surface
 - Offer the synthetic demo site (pad, 2% lot, swale, 3:1 pond) as a download?
@@ -35,4 +35,4 @@ TK: raise and cut brushes on top of the surface. Fill the pond and the bass line
 
 ## Try it with your own surface
 
-TK: export a surface to LandXML from Civil 3D (or anything else), drop it in, and see what your site sounds like. Nothing uploads anywhere; it all runs in the browser.
+TK: head to [benetelrae.com](https://benetelrae.com), export a surface to LandXML from Civil 3D (or anything else), drop it in, and see what your site sounds like. Nothing uploads anywhere; it all runs in the browser.
