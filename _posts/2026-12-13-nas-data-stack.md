@@ -11,20 +11,9 @@ My data platform isn't in the cloud. It's a five-bay consumer NAS in a closet, r
 
 ## The stack
 
-```
-                 ┌─────────────── NAS (Docker, managed in Portainer) ───────────────┐
-phone/laptop ──  │  n8n (schedules, fetches APIs) ──►  Postgres + PostGIS           │
-  (VPN only)     │  FastAPI worker (Python jobs) ──►   one server, many schemas     │
-                 │  Home Assistant (history) ──────►        │                       │
-                 │  desk displays (ticker, clock) ◄─────────┘                       │
-                 │  Gotify (push alerts) ◄── health checks from n8n & the worker    │
-                 │  wiki, notes, DNS filtering, media, custom web pages             │
-                 └─────────────────────────────────┬────────────────────────────────┘
-                       UPS (USB) ───── powers ─────┤
-                                                   │ nightly block-level backup
-                                                   ▼
-                                              second NAS
-```
+<div class="wide" markdown="0">
+  <img src="/assets/posts/nas-data-stack/stack.png" alt="The NAS stack: n8n, a FastAPI worker and Home Assistant feed Postgres + PostGIS, which feeds desk displays and custom web pages. Health checks go to Gotify. Phone and laptop reach it only over Tailscale, GitHub repos are mirrored in nightly, a UPS powers it, and a second NAS takes nightly backups.">
+</div>
 
 - **Postgres with PostGIS:** the center of everything. Baseball stats, CAD template data, map data.
 - **n8n:** a self-hosted workflow tool that wakes up on a schedule, calls APIs and loads results.
