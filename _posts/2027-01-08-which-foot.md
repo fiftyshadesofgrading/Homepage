@@ -1,6 +1,6 @@
 ---
-published: false
-date: 2026-12-16
+published: true
+date: 2027-01-08
 title: "The US survey foot retired in 2023. Your templates didn't get the memo."
 description: "Two feet, two parts per million, and a datum change coming right behind them. Where the US survey foot actually stands, what SPCS2022 changes, and the questions I'd answer before it bites a project."
 kicker: "Coordinates and datums"
