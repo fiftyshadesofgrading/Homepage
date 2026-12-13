@@ -1,6 +1,6 @@
 ---
 published: false
-date: 2026-12-22
+date: 2027-01-04
 title: "Understanding Construction Drawings"
 description: "New to the AEC world? This post should help get you comfortable with reviewing a plan set"
 kicker: "Nuts and bolts"
