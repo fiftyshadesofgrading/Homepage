@@ -29,10 +29,15 @@ When a node gets two lists, **lacing** decides how they pair up. Right-click a n
 | Shortest | pairs items until the short list runs out | 3 results |
 | Longest | pairs items, reusing the last one of the short list | 5 results |
 | Cross product | every item with every item | 15 results |
+| Auto (default) | Dynamo decides; with mismatched lists, acts like shortest | usually 3 results |
 
 Most "why did I get one point instead of fifty?" questions are lacing questions. When a graph surprises you, check the lacing before anything else.
 
-TK: Didn't we come across this with some SQL or postgres processing? Or the octree? Can we mention that discussion since lacing is a unique Dynamo process and there are other established (I think it was SQL) patterns. 
+**Lacing, explained with SQL.** Learning SQL joins is what finally made lacing click for me. **Cross product is a `CROSS JOIN`**: every row of one table with every row of the other, no matching at all. That's why it shows up constantly in AEC work. Grids are cross products: every X with every Y, every level with every grid line, every station with every offset.
+
+**Shortest and longest have no real SQL equivalent**, and that's exactly why they're confusing. SQL pairs rows by a key you write down (`ON pipe.structure_id = structure.id`), so row order never matters. Shortest and longest pair items purely by **position in the list**: item 3 goes with item 3 because they're both third, not because anything says they belong together. If the lists line up, great. If they don't, shortest silently drops items and longest silently repeats the last one, and both give you results that look plausible.
+
+So my rule: use cross product when the lists are independent, and when items really belong together, keep them together (as a list of lists, or as one object with properties) instead of trusting two lists to stay in step. And **Auto** (the default) is the sneakiest of the lot: with lists of different lengths it behaves like shortest, and it switches to other behavior when list depths differ. Set lacing on purpose.
 
 ## 3. Start small
 
