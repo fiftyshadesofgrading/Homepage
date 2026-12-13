@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 date: 2027-01-07
 title: "Ten things I wish I knew about Dynamo"
 description: "Dynamo space vs. model space, lacing, run modes, the Player, and why a drawing is secretly a block. The stuff I wish someone had told me on day one."
