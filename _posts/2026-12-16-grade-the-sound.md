@@ -70,7 +70,9 @@ There are four styles: **Spectrum** (the glowing one), **Acid**, **Survey** (bro
 
 ## Bring your own LandXML
 
-This is the part I actually wanted. Click **LandXML** (or drag a file onto the page) and it reads any TIN surface out of the file and plays your real ground. Everything happens in your browser, and nothing is uploaded anywhere.
+This is the part I actually wanted. Click **LandXML** (or drag a file onto the page) and it reads any TIN surface out of the file and plays your real ground.
+
+**Your surface never leaves your computer.** The page is a single static file. It reads your LandXML in the browser's memory and has no server, database or analytics to send it to. Nothing is uploaded, saved or logged, and your grading edits aren't kept either. Reload the page and it's all gone, so it's safe to drop in a live project surface.
 
 A LandXML surface is less scary than it looks. Strip it down and it's two lists:
 
