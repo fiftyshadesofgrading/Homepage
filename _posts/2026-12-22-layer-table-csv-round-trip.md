@@ -2,14 +2,24 @@
 published: true
 date: 2026-12-22
 title: "Edit a drawing's layers in a spreadsheet, then push them back"
-description: "Dump a layer table to CSV, review it in Excel, and apply adds, renames and deletes in one transaction. The trick is an explicit action column."
+description: "Getting layers into Excel is easy: select all and copy. Getting the edits back into the drawing is the hard half. An explicit action column and one transaction make it safe."
 kicker: "Templates and standards"
 tags: [civil-3d, autocad, csharp, layers, templates]
 ---
 
-Layer standards get reviewed by people who live in Excel. The CAD manager, the project engineer, the client's standards person: they want a spreadsheet they can sort, filter and mark up, not a Layer Properties Manager they have to screenshot. So I built a round trip: dump the layer table to CSV, let people edit it, and push the changes back into the drawing.
+Layer standards get reviewed by people who live in Excel. The CAD manager, the project engineer, the client's standards person: they want a spreadsheet they can sort, filter and mark up.
 
-## Why a spreadsheet
+## The easy half you probably already know
+
+Getting layers *out* is built in. Open the Layer Properties Manager, click in the layer list, press **Ctrl+A** to select every layer and **Ctrl+C** to copy, then paste into Excel. You get a row per layer with the same columns you see in the manager. For a quick review, that's all most people need, and it needs no code at all.
+
+## The hard half: getting changes back in
+
+The copy only goes one way. Once the reviewers have marked up the spreadsheet, somebody has to open the Layer Properties Manager and make every change by hand: forty lineweights, a dozen renames, the layers to delete. That's slow, and it's where mistakes sneak in.
+
+That's the part I built: a round trip that reads the edited spreadsheet and **pushes the changes back into the drawing**. If you only ever need to look at layers, stop at Ctrl+C. If you maintain templates or standards and need edits to flow back in, read on.
+
+## Why a spreadsheet at all
 
 - **Everyone can review it.** No CAD seat needed to read or comment on a layer standard.
 - **Filters and sorting.** "Show me every layer that doesn't plot" is two clicks in Excel and a lot of scrolling in AutoCAD.
@@ -18,9 +28,9 @@ Layer standards get reviewed by people who live in Excel. The CAD manager, the p
 
 ## Dump
 
-One command, `LAYERLISTDUMP`, writes the layer table to CSV in the same column order as the Layer Properties Manager: name, on, freeze, lock, plot, color, linetype, lineweight, description and so on. Matching the column order matters more than it sounds. Reviewers recognize the layout and stop asking what each column means.
+Copy and paste would get you most of the way here. I use a command, `LAYERLISTDUMP`, so the file always comes out in exactly the format the update step expects. It writes the layer table to CSV in the same column order as the Layer Properties Manager: name, on, freeze, lock, plot, color, linetype, lineweight, description and so on. Matching the column order matters more than it sounds. Reviewers recognize the layout and stop asking what each column means.
 
-The dump adds two empty columns at the end: **Action** and **New Name**.
+The dump adds two empty columns at the end: **Action** and **New Name**. Those two columns are what turn a review copy into instructions.
 
 ## Edit: say what you mean, per row
 
@@ -36,7 +46,7 @@ Every row gets an action, or none:
 
 Why not just diff the edited sheet against the drawing and work out what changed? Because of the rows people delete. If someone removes a row to tidy the spreadsheet, or a filter hides rows when they save, a "make the drawing match the sheet" tool would quietly delete those layers. With an explicit action column, a missing row means nothing. **There's no delete by omission**, only delete by asking.
 
-## Apply: preview, confirm, one transaction
+## Apply: the part copy and paste can't do
 
 `LAYERLISTUPDATE` reads the edited CSV and does three things in order:
 
