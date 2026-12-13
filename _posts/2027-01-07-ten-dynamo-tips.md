@@ -12,7 +12,7 @@ tags: [civil-3d, dynamo, automation, visual-programming]
 - Original note "The IDE / ENU is now stakes, test" folded into #4; adjust if it meant something else
 -->
 
-Dynamo has shipped inside Civil 3D since 2020, and I still meet people who opened it once, dragged a few nodes around, and closed it again. Fair enough. It's a different way of thinking about a drawing. Here's what I wish someone had told me before my first graph.
+Dynamo has shipped inside Civil 3D since 2020, and I still meet people who opened it once, dragged a few nodes around, and closed it again. Fair enough. It's a different way of thinking about a drawing. Here's what I wish someone had told me before I built my first graph.
 
 ## 1. Dynamo has its own space
 
@@ -31,6 +31,8 @@ When a node gets two lists, **lacing** decides how they pair up. Right-click a n
 | Cross product | every item with every item | 15 results |
 
 Most "why did I get one point instead of fifty?" questions are lacing questions. When a graph surprises you, check the lacing before anything else.
+
+TK: Didn't we come across this with some SQL or postgres processing? Or the octree? Can we mention that discussion since lacing is a unique Dynamo process and there are other established (I think it was SQL) patterns. 
 
 ## 3. Start small
 
@@ -76,4 +78,4 @@ That's why it can feel a little different from the rest of the product, and why 
 
 The best way to learn Dynamo is to build something nobody asked for. Pull data from a web API and place it in a drawing. Generate a fun pattern of points. Label every structure with something silly. Odd projects have no deadline, so you'll actually explore, and every trick you learn comes back to the real work.
 
-What do you wish you'd known? I'd love to hear it.
+What do you wish you'd known? I'd love to hear it!
