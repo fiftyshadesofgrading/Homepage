@@ -45,6 +45,21 @@ The **Raise** and **Cut** brushes let you sculpt the surface while it plays. Bui
 
 The audio feeds back into the terrain too. The page listens to its own output, splits it into bass, mids and highs, and pushes those back into the map. Kicks swell the ground in the middle, the mids send rings outward, and the highs add a fine shimmer. So the music changes the contours, and the contours change the music. Synth people will recognize that as a feedback loop, and like any feedback loop it gets weird if you let it.
 
+## Turn it up
+
+The terrain listens to more than its own synth. Two things make the reaction obvious:
+
+- **Beat waves:** when the page hears a kick land, it fires a shock wave across the map. The contours ripple outward like a stone dropped in a pond, and the notes along the wave light up.
+- **The map as an EQ:** each elevation band is tied to a slice of the frequency spectrum. Low ground glows with the bass, the middle with the mids, and the peaks with the highs. A bass drop lights up the valleys first.
+
+The **React** slider runs from 0 to 200%. Zero gives you a calm plan sheet; 200% gives you a rave on a topo map.
+
+There are live effects too, DJ mixer style. **Filter** is one knob: left sweeps a low-pass, right sweeps a high-pass, the middle is off (double-click to reset). **Echo** is synced to the tempo, and **Space** is a big reverb. The effects sit in front of the part that listens, so sweeping the filter changes the map too: roll off the highs and the peaks go dark.
+
+## Show mode
+
+Hit **Full screen** (or press **F**) and the controls fade away until you move the mouse. Every so often the song title and artist slide in at the bottom, read straight from the file's tags (or the file name if it has none). On the built-in synth it shows the seed, key and tempo instead. Put it on a projector, load a mix, and walk away.
+
 ## Every seed is a world
 
 There's no single terrain. Hit **New seed** and you get a new world, and the seed controls far more than the shape of the ground:
@@ -129,11 +144,11 @@ To use your own surface, export it from Civil 3D through the Output tab's LandXM
 - **Track:** load an MP3 or WAV and the terrain reacts to your song instead. The playhead takes a break.
 - **Seed box, BPM and Copy link:** type a seed to jump straight to it, change the tempo, and copy a link to share it.
 - **Minimize:** the **–** in the corner of the controls panel tucks it away when you just want to watch.
-- **Keys:** Space plays and pauses, **R** and **X** switch between raise and cut, **C** clears your grading, **S** rolls a new seed, **H** toggles chords and **M** mutes.
+- **Keys:** Space plays and pauses, **F** toggles full screen, **R** and **X** switch between raise and cut, **C** clears your grading, **S** rolls a new seed, **H** toggles chords, **[** and **]** sweep the filter, **\\** resets it and **M** mutes.
 - **Stack:** one HTML file. WebGL2 for the graphics and the Web Audio API for the sound, with no libraries and no build step, hosted for free on GitHub Pages.
 
 ## What's next
 
-If those Ableton projects ever surface, I want a MIDI mode where my old clips play the instruments and the map decides which ones. I'd also like a mic input so a live DJ set can push the terrain around, and a way to export a loop.
+If those Ableton projects ever surface, I want a MIDI mode where my old clips play the instruments and the map decides which ones. I'd also like a mic input so a live DJ set can push the terrain around without loading a file, and a way to export a loop.
 
 Until then, go play your grading plan. If you have a surface that sounds especially good or especially cursed, send it my way. Somebody out there has a site that plays perfect techno, and I want to hear it.
