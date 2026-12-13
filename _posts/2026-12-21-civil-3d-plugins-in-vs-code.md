@@ -1,6 +1,6 @@
 ---
 published: true
-date: 2026-12-19
+date: 2026-21-19
 title: "Building Civil 3D plugins in VS Code"
 description: "No Visual Studio required: the .NET SDK, one project file, a HELLO command, and a debugger attached to Civil 3D. Plus the things that bit me along the way."
 kicker: "Civil 3D automation"
