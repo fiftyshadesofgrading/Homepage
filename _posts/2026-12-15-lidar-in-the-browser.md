@@ -1,6 +1,6 @@
 ---
 published: true
-date: 2026-12-16
+date: 2026-12-15
 title: "LiDAR in the browser: Potree vs Forma"
 description: "Two ways to share a point cloud with someone who doesn't have ReCap: a free, static Potree site, or publishing the RCP to Forma Data Management and opening it in the browser."
 kicker: "Reality capture"
