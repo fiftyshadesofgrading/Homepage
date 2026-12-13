@@ -56,7 +56,19 @@ There's no single terrain. Hit **New seed** and you get a new world, and the see
 - **Groove:** four on the floor, broken, half-time, sparse or skippy, with or without swing.
 - **Sound:** pluck and pad waveforms, the chord progression, and the delay time.
 
-The panel shows what you rolled, something like *#1575 · C phrygian · 132 BPM · skippy*, and the seed goes into the URL. Send someone `benetelrae.com/#seed-1575` and they get the same world.
+The panel shows what you rolled, something like *C phrygian · 132 BPM · skippy*. If you already know the seed you want, type it into the **Seed** box.
+
+### Save the good ones
+
+Seeds live in the link. Every time you roll, the address bar updates to something like `benetelrae.com/#seed-1575`, and anyone who opens that link gets the same world: same ground, same key, same groove. Hit **Copy link** to grab it. If you're playing one of the demo surfaces, the link remembers that too, so you can save a surface and seed combo.
+
+A few I keep coming back to:
+
+- [Seed 704](https://benetelrae.com/#seed-704)
+- [Seed 8106](https://benetelrae.com/#seed-8106)
+- [Seed 9713 on the town EG](https://benetelrae.com/#seed-9713-town): E♭ major pentatonic, 98 BPM, skippy drums over real ground. Absolute fire.
+
+Links only work with the demo surfaces. A surface you load yourself stays on your machine (more on that below), so you'd need to load it again.
 
 ## Contours in a shader
 
@@ -115,6 +127,7 @@ To use your own surface, export it from Civil 3D through the Output tab's LandXM
 ## What else is in there
 
 - **Track:** load an MP3 or WAV and the terrain reacts to your song instead. The playhead takes a break.
+- **Seed box and Copy link:** type a seed to jump straight to it, and copy a link to share it.
 - **Keys:** Space plays and pauses, **R** and **X** switch between raise and cut, **C** clears your grading, **S** rolls a new seed, **H** toggles chords and **M** mutes.
 - **Stack:** one HTML file. WebGL2 for the graphics and the Web Audio API for the sound, with no libraries and no build step, hosted for free on GitHub Pages.
 
