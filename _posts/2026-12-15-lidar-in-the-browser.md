@@ -152,6 +152,8 @@ For project work, I'd use Forma. It's where the project already is, and the perm
 
 Here's the pump skid, starting in elevation coloring. Measure a pipe, cut a profile through the skid, or switch to RGB in the sidebar.
 
-<iframe src="/demo/pump-skid/" width="100%" height="600" style="border:0" loading="lazy" allowfullscreen title="Pump skid point cloud in Potree"></iframe>
+<div class="wide" markdown="0">
+  <iframe src="/demo/pump-skid/" width="100%" height="600" style="border:0;display:block" loading="lazy" allowfullscreen title="Pump skid point cloud in Potree"></iframe>
+</div>
 
 [Open the viewer full screen](/demo/pump-skid/). The scan is from the [libE57 sample data](http://www.libe57.org/data.html), used under its Test Data License; the full credit is on the viewer page.
