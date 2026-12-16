@@ -8,7 +8,7 @@ tags: [landxml, surfaces, contours, webgl, web-audio, music, just-for-fun]
 image: /assets/posts/grade-the-sound/share.jpg
 ---
 
-Before I spent my days staring at contours, I spent my nights staring at waveforms. I've been DJing for a long time, and for years I had a folder full of Ableton projects: half-finished tracks, loops, ideas I swore I'd get back to. Then I lost all of it. Every project, gone. If those files ever turn up, they're going into this thing.
+Before I spent my days staring at contours, I spent my nights staring at waveforms. I've been DJing for a long time, and I've spent plenty of late nights in Ableton building loops, tweaking synth patches and programming drums.
 
 Somewhere along the way I noticed that a grading plan and a step sequencer are the same picture. Contours are evenly spaced, like steps. Every fifth one is heavier, like the downbeat of a bar. A 2% parking lot is a long held note, a pond with 3:1 slopes is a drum fill, and a building pad is a rest. So I built a page that plays a surface like a synth. Here's what it looks like:
 
@@ -72,6 +72,20 @@ There's no single terrain. Hit **New seed** and you get a new world, and the see
 - **Sound:** pluck and pad waveforms, the chord progression, and the delay time.
 
 The panel shows what you rolled, something like *C phrygian · 132 BPM · skippy*. If you already know the seed you want, type it into the **Seed** box. Want it faster or slower? The **BPM** slider overrides the seed's tempo anywhere from 60 to 180, and **Back to the seed's tempo** puts it back.
+
+### Seeds 1 through 7
+
+The first seven seeds aren't terrain at all. They're geometry, and they're where the music gets easiest to see:
+
+1. [Flower of Life](https://benetelrae.com/#seed-1): overlapping circles on a hex grid, the classic sacred geometry figure.
+2. [Triangles](https://benetelrae.com/#seed-2): three interfering waves that tile into hexagons and triangles.
+3. [Hexagram](https://benetelrae.com/#seed-3): two triangles, offset outward line by line.
+4. [Golden spiral](https://benetelrae.com/#seed-4): five arms that grow by the golden ratio every quarter turn.
+5. [Mandala](https://benetelrae.com/#seed-5): the generated terrain folded into eight mirrored slices.
+6. [Yantra](https://benetelrae.com/#seed-6): nine interlocking triangles inside a pair of rings.
+7. [Ripple tank](https://benetelrae.com/#seed-7): three point sources whose waves interfere, each one tuned to a different part of the spectrum.
+
+The kick rotates and breathes the figure, and the playhead plays the geometry the same way it plays the ground, so each pattern has its own melody. There's a **Pattern** menu in the panel to jump between them.
 
 ### Save the good ones
 
@@ -142,6 +156,7 @@ To use your own surface, export it from Civil 3D through the Output tab's LandXM
 ## What else is in there
 
 - **Track:** load an MP3 or WAV and the terrain reacts to your song instead. The playhead takes a break.
+- **Groove On:** a track by [KORE](https://soundcloud.com/kpm815) is right on the start screen if you want a real song to try it with. The geometry seeds with his track are a good time.
 - **Seed box, BPM and Copy link:** type a seed to jump straight to it, change the tempo, and copy a link to share it.
 - **Minimize:** the **–** in the corner of the controls panel tucks it away when you just want to watch.
 - **Keys:** Space plays and pauses, **F** toggles full screen, **R** and **X** switch between raise and cut, **C** clears your grading, **S** rolls a new seed, **H** toggles chords, **[** and **]** sweep the filter, **\\** resets it and **M** mutes.
@@ -149,6 +164,6 @@ To use your own surface, export it from Civil 3D through the Output tab's LandXM
 
 ## What's next
 
-If those Ableton projects ever surface, I want a MIDI mode where my old clips play the instruments and the map decides which ones. I'd also like a mic input so a live DJ set can push the terrain around without loading a file, and a way to export a loop.
+Next I want a MIDI mode, where clips from Ableton play the instruments and the map decides which ones. I'd also like a mic input so a live DJ set can push the terrain around without loading a file, and a way to export a loop.
 
 Until then, go play your grading plan. If you have a surface that sounds especially good or especially cursed, send it my way. Somebody out there has a site that plays perfect techno, and I want to hear it.
