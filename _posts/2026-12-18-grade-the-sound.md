@@ -56,7 +56,7 @@ The **React** slider runs from 0 to 200%. Zero gives you a calm plan sheet; 200%
 
 There are live effects too, DJ mixer style. **Filter** is one knob: left sweeps a low-pass, right sweeps a high-pass, the middle is off (double-click to reset). **Echo** is synced to the tempo, and **Space** is a big reverb. The effects sit in front of the part that listens, so sweeping the filter changes the map too: roll off the highs and the peaks go dark.
 
-## Winamp Visualizer Nostalgia
+## Winamp visualizer nostalgia
 
 Hit **Full screen** (or press **F**) and the controls fade away until you move the mouse. Every so often the song title and artist slide in at the bottom, read straight from the file's tags (or the file name if it has none). On the built-in synth it shows the seed, key and tempo instead. Put it on a projector, load a mix, and walk away.
 
