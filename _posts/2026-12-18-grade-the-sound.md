@@ -52,7 +52,7 @@ The terrain listens to more than its own synth. Two things make the reaction obv
 - **Beat waves:** when the page hears a kick land, it fires a shock wave across the map. The contours ripple outward like a stone dropped in a pond, and the notes along the wave light up.
 - **The map as an EQ:** each elevation band is tied to a slice of the frequency spectrum. Low ground glows with the bass, the middle with the mids, and the peaks with the highs. A bass drop lights up the valleys first.
 
-The **React** slider runs from 0 to 200%. Zero gives you a calm plan sheet; 200% gives you a rave on a topo map.
+The **React** slider runs from 0 to 200%. Zero gives you a calm plan sheet; 200% gives you a rave on a topo map. Its partner, **Motion**, sets how fast everything drifts: the patterns wiggle and flow, and the palette slides faster when the song gets loud.
 
 There are live effects too, DJ mixer style. **Filter** is one knob: left sweeps a low-pass, right sweeps a high-pass, the middle is off (double-click to reset). **Echo** is synced to the tempo, and **Space** is a big reverb. The effects sit in front of the part that listens, so sweeping the filter changes the map too: roll off the highs and the peaks go dark.
 
@@ -73,9 +73,9 @@ There's no single terrain. Hit **New seed** and you get a new world, and the see
 
 The panel shows what you rolled, something like *C phrygian · 132 BPM · skippy*. If you already know the seed you want, type it into the **Seed** box. Want it faster or slower? The **BPM** slider overrides the seed's tempo anywhere from 60 to 180, and **Back to the seed's tempo** puts it back.
 
-### Seeds 1 through 7
+### Seeds 1 through 8
 
-The first seven seeds aren't terrain at all. They're geometry, and they're where the music gets easiest to see:
+The first eight seeds aren't terrain at all. They're geometry, and they're where the music gets easiest to see:
 
 1. [Flower of Life](https://benetelrae.com/#seed-1): overlapping circles on a hex grid, the classic sacred geometry figure.
 2. [Triangles](https://benetelrae.com/#seed-2): three interfering waves that tile into hexagons and triangles.
@@ -84,6 +84,7 @@ The first seven seeds aren't terrain at all. They're geometry, and they're where
 5. [Mandala](https://benetelrae.com/#seed-5): the generated terrain folded into eight mirrored slices.
 6. [Yantra](https://benetelrae.com/#seed-6): nine interlocking triangles inside a pair of rings.
 7. [Ripple tank](https://benetelrae.com/#seed-7): three point sources whose waves interfere, each one tuned to a different part of the spectrum.
+8. [Emanate](https://benetelrae.com/#seed-8): new contours are born in the middle and float outward, fading to black as they go.
 
 The kick rotates and breathes the figure, and the playhead plays the geometry the same way it plays the ground, so each pattern has its own melody. There's a **Pattern** menu in the panel to jump between them.
 
@@ -111,7 +112,7 @@ There are four styles: **Spectrum** (the glowing one), **Acid**, **Survey** (bro
 
 ## Bring your own LandXML
 
-This is the part I actually wanted. Click **LandXML** (or drag a file onto the page) and it reads any TIN surface out of the file and plays your real ground.
+This is the part I actually wanted. Click **Upload LandXML** on the start screen (or **LandXML** in the panel, or just drag a file onto the page) and it reads any TIN surface out of the file and plays your real ground.
 
 **Your surface never leaves your computer.** The page is a single static file. It reads your LandXML in the browser's memory and has no server, database or analytics to send it to. Nothing is uploaded, saved or logged, and your grading edits aren't kept either. Reload the page and it's all gone.
 
@@ -155,7 +156,7 @@ To use your own surface, export it from Civil 3D through the Output tab's LandXM
 
 ## What else is in there
 
-- **Track:** load an MP3 or WAV and the terrain reacts to your song instead. The playhead takes a break.
+- **Your own music:** hit **Upload a track** and load an MP3, WAV or FLAC, and the terrain reacts to your song instead. The playhead takes a break.
 - **Groove On:** a track by [KORE](https://soundcloud.com/kpm815) is right on the start screen if you want a real song to try it with. The geometry seeds with his track are a good time.
 - **Seed box, BPM and Copy link:** type a seed to jump straight to it, change the tempo, and copy a link to share it.
 - **Minimize:** the **–** in the corner of the controls panel tucks it away when you just want to watch.
