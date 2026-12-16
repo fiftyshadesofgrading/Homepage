@@ -1,8 +1,8 @@
 ---
-published: false
+published: ture
 date: 2026-12-18
 title: "Grade the sound: I turned a LandXML surface into a synth"
-description: "A playhead sweeps across a TIN surface and plays every index contour it crosses. Higher ground, higher notes; steep ground, busy hats. Load your own LandXML and listen to your grading plan."
+description: "A playhead sweeps across a surface and plays every index contour it crosses. Higher ground, higher notes; steep ground, busy hats. Load your own LandXML file and listen to your grading plan."
 kicker: "Just for fun"
 tags: [landxml, surfaces, contours, webgl, web-audio, music, just-for-fun]
 image: /assets/posts/grade-the-sound/share.jpg
@@ -14,13 +14,13 @@ Somewhere along the way I noticed that a grading plan and a step sequencer are t
 
 <video src="/assets/posts/grade-the-sound/contours-demo.mp4" poster="/assets/posts/grade-the-sound/poster.jpg" autoplay muted loop playsinline width="100%" aria-label="Screen recording: glowing contour lines ripple as a white playhead sweeps across them, a ridge is raised with the brush, then a LandXML grading plan loads in survey and mono styles, and a long ridge-and-valley surface plays in color"></video>
 
-The recording is silent, so you'll have to trust me on the sound. Better yet, play it yourself at [benetelrae.com](https://benetelrae.com), or right here:
+The recording is silent, so you'll have to trust me on the sound. Better yet, play it yourself at [benetelrae.com](https://benetelrae.com), or here:
 
 <div class="wide">
 <iframe src="https://benetelrae.com/" width="100%" height="640" style="border:0" loading="lazy" allow="autoplay; fullscreen" title="Contours: a playable topographic map"></iframe>
 </div>
 
-Press **Play the terrain**, turn your speakers up, and drag on the map.
+Press **Play the terrain**, turn it up, and drag on the map.
 
 ## How the map plays
 
@@ -37,7 +37,7 @@ A white playhead sweeps left to right across the screen every two bars. As it go
 
 Underneath that there's a kick and clap pattern, a pad playing a four-chord progression, and a delay on the plucks so the notes trail off. Turn on **Chords** and each contour note becomes a triad instead of a single note.
 
-This is the step sequencer idea from Ableton and every drum machine out there, except the grid isn't something you program. It's the ground. Change the ground and you change the song.
+This is the step sequencer idea from Maschine and every drum machine out there, except the grid isn't something you program. It's the ground. Change the terrain and you change the song.
 
 ## Grading is composing
 
@@ -52,11 +52,11 @@ The terrain listens to more than its own synth. Two things make the reaction obv
 - **Beat waves:** when the page hears a kick land, it fires a shock wave across the map. The contours ripple outward like a stone dropped in a pond, and the notes along the wave light up.
 - **The map as an EQ:** each elevation band is tied to a slice of the frequency spectrum. Low ground glows with the bass, the middle with the mids, and the peaks with the highs. A bass drop lights up the valleys first.
 
-The **React** slider runs from 0 to 200%. Zero gives you a calm plan sheet; 200% gives you a rave on a topo map. Its partner, **Motion**, controls how fast everything drifts: the patterns wiggle and flow, and the palette slides faster when the song gets loud.
+The **React** slider runs from 0 to 200%. Zero gives you a calm plan sheet; 200% gives you a rave on a topo map.
 
 There are live effects too, DJ mixer style. **Filter** is one knob: left sweeps a low-pass, right sweeps a high-pass, the middle is off (double-click to reset). **Echo** is synced to the tempo, and **Space** is a big reverb. The effects sit in front of the part that listens, so sweeping the filter changes the map too: roll off the highs and the peaks go dark.
 
-## Show mode
+## Winamp Visualizer Nostalgia
 
 Hit **Full screen** (or press **F**) and the controls fade away until you move the mouse. Every so often the song title and artist slide in at the bottom, read straight from the file's tags (or the file name if it has none). On the built-in synth it shows the seed, key and tempo instead. Put it on a projector, load a mix, and walk away.
 
@@ -105,7 +105,7 @@ All the contours are drawn by one fragment shader, a small program the graphics 
 
 Since this is a grading plan, the contours keep a real plan ratio: one index line for every five intervals. A 1 ft interval gives index contours every 5 ft, and they land on real elevations.
 
-There are four styles: **Spectrum** (the glowing one), **Acid**, **Survey** (brown index contours on paper, like an old plan set) and **Mono**, which is black with shades of grey for when you want to look like you're working.
+There are four styles: **Spectrum** (the glowing one), **Acid**, **Survey** (brown index contours on paper, like an old plan set) and **Mono**, which is black with shades of grey.
 
 ![Survey style: a grading plan drawn as brown contours on paper, with a building pad, a parking lot and a pond with 3:1 slopes](/assets/posts/grade-the-sound/survey-style.jpg)
 
@@ -113,9 +113,9 @@ There are four styles: **Spectrum** (the glowing one), **Acid**, **Survey** (bro
 
 This is the part I actually wanted. Click **LandXML** (or drag a file onto the page) and it reads any TIN surface out of the file and plays your real ground.
 
-**Your surface never leaves your computer.** The page is a single static file. It reads your LandXML in the browser's memory and has no server, database or analytics to send it to. Nothing is uploaded, saved or logged, and your grading edits aren't kept either. Reload the page and it's all gone, so it's safe to drop in a live project surface.
+**Your surface never leaves your computer.** The page is a single static file. It reads your LandXML in the browser's memory and has no server, database or analytics to send it to. Nothing is uploaded, saved or logged, and your grading edits aren't kept either. Reload the page and it's all gone.
 
-A LandXML surface is less scary than it looks. Strip it down and it's two lists:
+For a refresher, a LandXML surface is less scary than it looks. Strip it down and it's two lists:
 
 ```xml
 <Surface name="EG">
@@ -164,6 +164,6 @@ To use your own surface, export it from Civil 3D through the Output tab's LandXM
 
 ## What's next
 
-Next I want a MIDI mode, where clips from Ableton play the instruments and the map decides which ones. I'd also like a mic input so a live DJ set can push the terrain around without loading a file, and a way to export a loop.
+Next I want a MIDI mode, where clips from Ableton play the instruments and the map decides which ones.
 
-Until then, go play your grading plan. If you have a surface that sounds especially good or especially cursed, send it my way. Somebody out there has a site that plays perfect techno, and I want to hear it.
+Until then, go play your grading plan. Somebody out there has a site that plays an absolute banger, and I want to hear it.
