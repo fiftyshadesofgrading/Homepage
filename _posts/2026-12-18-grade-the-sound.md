@@ -52,7 +52,7 @@ The terrain listens to more than its own synth. Two things make the reaction obv
 - **Beat waves:** when the page hears a kick land, it fires a shock wave across the map. The contours ripple outward like a stone dropped in a pond, and the notes along the wave light up.
 - **The map as an EQ:** each elevation band is tied to a slice of the frequency spectrum. Low ground glows with the bass, the middle with the mids, and the peaks with the highs. A bass drop lights up the valleys first.
 
-The **React** slider runs from 0 to 200%. Zero gives you a calm plan sheet; 200% gives you a rave on a topo map.
+The **React** slider runs from 0 to 200%. Zero gives you a calm plan sheet; 200% gives you a rave on a topo map. Its partner, **Motion**, controls how fast everything drifts: the patterns wiggle and flow, and the palette slides faster when the song gets loud.
 
 There are live effects too, DJ mixer style. **Filter** is one knob: left sweeps a low-pass, right sweeps a high-pass, the middle is off (double-click to reset). **Echo** is synced to the tempo, and **Space** is a big reverb. The effects sit in front of the part that listens, so sweeping the filter changes the map too: roll off the highs and the peaks go dark.
 
