@@ -1,6 +1,6 @@
 ---
 published: false
-date: 2026-12-22
+date: 2026-12-23
 title: "Grade the sound: I turned a LandXML surface into a synth"
 description: "A playhead sweeps across a surface and plays every index contour it crosses. Higher ground, higher notes; steep ground, busy hats. Load your own LandXML file and listen to your grading plan."
 kicker: "Just for fun"
